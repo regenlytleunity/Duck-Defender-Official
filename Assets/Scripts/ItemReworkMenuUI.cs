@@ -11,7 +11,7 @@ public class ItemReworkMenuUI : MonoBehaviour
     Button _open, _strike;
     readonly Button[] _quests = new Button[3];
     readonly Image[] _progress = new Image[3];
-    TMP_Text _timer, _boxResult;
+    TMP_Text _timer, _boxResult, _boxHint;
     int _hits, _reward;
     bool _duplicate, _opening;
     float _ready, _refresh;
@@ -45,6 +45,8 @@ public class ItemReworkMenuUI : MonoBehaviour
     }
     void Update()
     {
+        if (BoxOpen && _boxHint != null && _boxHint.gameObject.activeSelf)
+            _boxHint.text = ControllerBindings.OpeningPrompt("Click");
         if (_shop == null || Time.unscaledTime < _refresh) return;
         _refresh = Time.unscaledTime + .25f;
         if (_menu.MenuPanel.activeInHierarchy) _shop.RefreshDaily();
@@ -129,6 +131,8 @@ public class ItemReworkMenuUI : MonoBehaviour
         lockImage.raycastTarget = false;
         ApplyBoxArtwork(_strike.image, _lid.GetComponent<Image>(), lockImage.gameObject);
         _boxResult = CoopUIElements.Text(_box, "", new Vector2(.15f, .07f), new Vector2(.85f, .25f), 36);
+        _boxHint = CoopUIElements.Text(_box, ControllerBindings.OpeningPrompt("Click"), new Vector2(.15f, .76f), new Vector2(.85f, .87f), 34);
+        _boxHint.name = "Box opening hint";
         StartCoroutine(Zoom());
         MainMenuUI.FocusFirstControl(_box.gameObject);
     }
@@ -173,6 +177,7 @@ public class ItemReworkMenuUI : MonoBehaviour
     IEnumerator Reveal()
     {
         _opening = true; _strike.interactable = false;
+        if (_boxHint != null) _boxHint.gameObject.SetActive(false);
         var fade = _strike.GetComponent<CanvasGroup>();
         if (fade == null) fade = _strike.gameObject.AddComponent<CanvasGroup>();
         var icon = CoopUIElements.Panel(_box, "Revealed item", new Vector2(.43f, .43f), new Vector2(.57f, .65f), Color.clear).GetComponent<Image>();

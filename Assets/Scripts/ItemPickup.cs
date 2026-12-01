@@ -48,6 +48,7 @@ public class ItemPickup : MonoBehaviour
         var data = SaveSystem.LoadData();
         data.Keys = (int)System.Math.Min(int.MaxValue, (long)data.Keys + 1);
         SaveSystem.SaveData(data);
+        GameUI.Instance?.UpdateKeyText(data.Keys);
         if (player != null)
         {
             if (player.Stats.HasAscension(CardAscension.KeySpecialist)) player.Stats.KeyDamageUntil = Time.time + 5;

@@ -7,7 +7,7 @@ public class GameUI : MonoBehaviour
 {
     public static GameUI Instance; 
     public TMP_FontAsset UIFont;
-    [Tooltip("Optional artwork for dropped keys. An amber placeholder is used when unassigned.")]
+    [Tooltip("Optional artwork for dropped keys and the HUD. Uses the CombatIcons key when unassigned.")]
     public Sprite KeyIcon;
 
     [Header("HUD")]
@@ -37,6 +37,8 @@ public class GameUI : MonoBehaviour
     public GameObject DamagePopupPrefab; 
     public Transform PopupCanvas;
     TMP_Text _soloHealthText;
+    TMP_Text _keyText;
+    RectTransform _keyDecor;
     int _healthCurrent, _healthMax;
     Transform _heartDecor, _xpDecor, _coinDecor;
     Material _xpMaterial;
@@ -65,6 +67,7 @@ public class GameUI : MonoBehaviour
     void Start()
     {
         StyleExperienceBar();
+        LayoutEconomyHUD();
         if (LocalCoopSession.Multiplayer || PlayerHealthBar == null) return;
         var bar = (RectTransform)PlayerHealthBar.transform;
         if (_heartDecor != null) _heartDecor.gameObject.SetActive(false);
@@ -81,16 +84,6 @@ public class GameUI : MonoBehaviour
         label.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
         _soloHealthText = CoopUIElements.Text(label, _healthCurrent + " / " + _healthMax, Vector2.zero, Vector2.one, 22);
         if (XPBar != null) CoopUIElements.Stretch((RectTransform)XPBar.transform, new Vector2(.02f, .795f), new Vector2(.23f, .835f));
-        if (_coinDecor is RectTransform icon)
-            CoopUIElements.Stretch(icon, new Vector2(.02f, .739f), new Vector2(.048f, .782f));
-        if (CoinText != null)
-        {
-            CoopUIElements.Stretch(CoinText.rectTransform, new Vector2(.053f, .735f), new Vector2(.23f, .786f));
-            CoinText.margin = Vector4.zero;
-            CoinText.alignment = TextAlignmentOptions.MidlineLeft;
-            CoinText.enableAutoSizing = true;
-            CoinText.fontSizeMax = 42;
-        }
         if (LevelText != null)
         {
             CoopUIElements.Stretch(LevelText.rectTransform, new Vector2(.02f, .837f), new Vector2(.23f, .869f));
@@ -98,6 +91,48 @@ public class GameUI : MonoBehaviour
             LevelText.enableAutoSizing = true; LevelText.fontSize = LevelText.fontSizeMax = 22; LevelText.fontSizeMin = 18;
             CoopUIElements.WhiteInfill(LevelText);
         }
+    }
+
+    void LayoutEconomyHUD()
+    {
+        if (CoinText == null) return;
+        bool coop = LocalCoopSession.Multiplayer;
+        // Solo row centers: health .895, XP .815, coins .735, keys .655.
+        // Co-op currencies occupy the top-left space above the classic health rows.
+        float center = coop ? .955f : .735f;
+        float spacing = coop ? .06f : .08f;
+        float left = coop ? .012f : .02f, right = coop ? .03f : .048f;
+        var iconMin = new Vector2(left, center - .02f);
+        var iconMax = new Vector2(right, center + .02f);
+        if (_coinDecor is RectTransform coin)
+        {
+            coin.pivot = new Vector2(.5f, .5f);
+            CoopUIElements.Stretch(coin, iconMin, iconMax);
+            var image = coin.GetComponent<Image>();
+            if (image != null) { image.preserveAspect = true; image.raycastTarget = false; }
+        }
+        var textMin = new Vector2(coop ? .035f : .053f, center - .0255f);
+        var textMax = new Vector2(coop ? .18f : .23f, center + .0255f);
+        CoopUIElements.Stretch(CoinText.rectTransform, textMin, textMax);
+        CoinText.margin = Vector4.zero;
+        CoinText.alignment = TextAlignmentOptions.MidlineLeft;
+        CoinText.enableAutoSizing = true;
+        CoinText.fontSizeMax = coop ? 32 : 42;
+        CoopUIElements.WhiteInfill(CoinText);
+
+        Vector2 offset = Vector2.down * spacing;
+        _keyDecor = CoopUIElements.Panel(CoinText.transform.parent, "KeyDecor", iconMin + offset, iconMax + offset, Color.white);
+        var keyImage = _keyDecor.GetComponent<Image>();
+        keyImage.sprite = KeyIcon != null ? KeyIcon : CombatStatus.Icon(11);
+        keyImage.preserveAspect = true; keyImage.raycastTarget = false;
+        // The shared sheet's key has padding; match its visible width to the coin.
+        if (KeyIcon == null) _keyDecor.localScale = Vector3.one * 1.25f;
+        _keyText = CoopUIElements.Text(CoinText.transform.parent, "", textMin + offset, textMax + offset, CoinText.fontSizeMax);
+        _keyText.name = "KeyText";
+        _keyText.alignment = TextAlignmentOptions.MidlineLeft;
+        UpdateKeyText(SaveSystem.LoadData().Keys);
+        bool visible = CoinText.gameObject.activeSelf && !TutorialDirector.CoreActive;
+        _keyDecor.gameObject.SetActive(visible); _keyText.gameObject.SetActive(visible);
     }
 
     void StyleExperienceBar()
@@ -133,6 +168,9 @@ public class GameUI : MonoBehaviour
         if (_heartDecor != null) _heartDecor.gameObject.SetActive(false);
         if (_xpDecor != null) _xpDecor.gameObject.SetActive(false);
         if (_coinDecor != null) _coinDecor.gameObject.SetActive(coins);
+        bool keys = coins && !TutorialDirector.CoreActive;
+        if (_keyDecor != null) _keyDecor.gameObject.SetActive(keys);
+        if (_keyText != null) _keyText.gameObject.SetActive(keys);
     }
 
     public void ShowDamagePopup(Vector3 worldPos, int amount, bool isCrit)
@@ -151,7 +189,12 @@ public class GameUI : MonoBehaviour
     // --- HUD Updates ---
     public void UpdateCoinText(int coins)
     {
-        if (CoinText != null) CoinText.text = coins.ToString("N0") + " G"; 
+        if (CoinText != null) CoinText.text = coins.ToString("N0");
+    }
+
+    public void UpdateKeyText(int keys)
+    {
+        if (_keyText != null) _keyText.text = keys.ToString("N0");
     }
 
     public void UpdatePlayerHealth(int current, int max)

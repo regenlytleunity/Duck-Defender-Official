@@ -205,11 +205,11 @@ public class EnemyTipUI : MonoBehaviour
             case "ground": return "Closes in, winds up, then strikes for 1 damage. Move away during its windup to dodge. It rests for one second between attacks.";
             case "flying": return "Hovers nearby and winds up a shot aimed at your position. Keep moving to dodge its 1-damage projectile.";
             case "tank": return "Has four times a ground enemy's health. Its chains redirect half of up to four allies' damage into the tank. Defeat the tank to break its protection.";
-            case "lobber": return "Lobs projectiles in a high arc. Hits apply Injured for five seconds: 1 damage per second and 25% less damage and fire rate. Misses leave a short-lived cloud.";
-            case "elite_ground": return "Larger reach, 50% more health, and a slower approach. Its strike deals 2 damage and stuns movement and feather attacks for five seconds. Turrets, auras, and thorns still work.";
+            case "lobber": return "Lobs projectiles in a high arc. Hits apply Injured for two seconds: 1 damage per second and 25% less damage and fire rate. Misses leave a short-lived cloud.";
+            case "elite_ground": return "Larger reach, 50% more health, and a slower approach. Its strike deals 2 damage and stuns movement and feather attacks for one second. Turrets, auras, and thorns still work.";
             case "elite_flying": return "Larger projectiles slow you by 50% for two seconds; slows refresh without stacking. After defeat it drifts downward for three seconds, then explodes for 1 damage before dropping coins.";
             case "elite_tank": return "Redirected ally damage becomes its blue shield. Each defeated linked ally grants 10% movement speed and 0.25 attack damage, up to four times.";
-            case "elite_lobber": return "Has 25% more health. Applies Injured and fires a second ball after the first; second ball bounces twice, growing 25% larger and faster with each bounce. Elites award double coins and 25% more XP.";
+            case "elite_lobber": return "Has 25% more health. Applies Injured for two seconds and fires a second ball after the first; second ball bounces twice, growing 25% larger and faster with each bounce. Elites award double coins and 25% more XP.";
             default: return "";
         }
     }

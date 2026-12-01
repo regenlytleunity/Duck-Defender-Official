@@ -40,10 +40,10 @@ public class PlayerHealth : MonoBehaviour
     public int PoisonStacks => Status != null && Status.Has(DebuffKind.Poison) ? 1 : 0;
     float _fractionalIncomingDamage;
     void Awake() { Status = GetComponent<CombatStatus>() ?? gameObject.AddComponent<CombatStatus>(); }
-    public void ApplyStun(float seconds) => Status.Apply(DebuffKind.Stunned, 5);
+    public void ApplyStun(float seconds, EnemyBase attacker = null) => Status.Apply(DebuffKind.Stunned, seconds, null, attacker);
     public void ApplySlow(float seconds) => Status.Apply(DebuffKind.Slowed, seconds);
     public void ApplyLobberPoison() => ApplyInjured(null);
-    public void ApplyInjured(EnemyBase attacker) => Status.Apply(DebuffKind.Injured, 5, null, attacker);
+    public void ApplyInjured(EnemyBase attacker) => Status.Apply(DebuffKind.Injured, 2, null, attacker);
 
     void Start()
     {

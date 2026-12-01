@@ -84,7 +84,8 @@ public sealed class CombatStatus : MonoBehaviour
     {
         if (!Alive || _enemy != null && !_enemy.CanTakeDamage) return;
         if (kind == DebuffKind.Bleeding || kind == DebuffKind.Marked) seconds = float.PositiveInfinity;
-        if (kind == DebuffKind.Stunned) seconds = 5;
+        if (kind == DebuffKind.Stunned)
+            seconds = _player != null && attacker != null && attacker.IsElite && attacker.EnemyKind == "ground" ? 1 : 5;
         if (seconds <= 0) return;
         var effect = Add(kind);
         effect.Until = Mathf.Max(effect.Until, Time.time + seconds);

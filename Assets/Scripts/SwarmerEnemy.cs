@@ -61,7 +61,7 @@ public class SwarmerEnemy : EnemyBase
                 if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX("Ground_Enemy_Slash");
                 bool sameSide = Mathf.Sign(PlayerTarget.position.x - transform.position.x) == _attackDirection;
                 if (sameSide && PlayerInMeleeRange(Reach, AttackBoxSize.y) && TargetHealth.TryTakeDamage(StrikeDamage * AttackDamageMultiplier, false, this))
-                    if (StunOnHit) TargetHealth.ApplyStun(.5f);
+                    if (StunOnHit) TargetHealth.ApplyStun(1, this);
             }
             if (_attackElapsed < duration) return;
             _isAttacking = false;

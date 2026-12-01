@@ -84,6 +84,7 @@ public class ControllerMenuNavigation : MonoBehaviour
     }
     void Update()
     {
+        ControllerBindings.UpdateMenuInput();
         if (TutorialDirector.BlocksMenuSubmit || EnemyTipUI.Instance != null && EnemyTipUI.Instance.IsShowing) { ClearSliderInput(); return; }
         if (ControllerBindings.MenuPad == null || EventSystem.current == null) { ClearSliderInput(); return; }
         if (CoopLobbyUI.Instance != null && CoopLobbyUI.Instance.IsOpen) return;

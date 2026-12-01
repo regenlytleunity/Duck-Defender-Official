@@ -537,7 +537,9 @@ Elite enemies
 reuse the normal prefabs with preserved enlarged/darker visuals, double coin rewards,
 and 25% more XP (LevelManager carries fractional XP). Off-screen spawns reject damage
 until entering the gameplay camera. EnemyHealthBar displays numeric health and optional
-shield values. PlayerHealth owns non-stacking slow, stun, and five-stack refreshing poison.
+shield values. PlayerHealth routes debuffs through CombatStatus. Stunned normally
+lasts five seconds; elite ground melee hits on players last one second and retain
+the Stunned icon. Lobber projectiles and pools apply two-second Injured, including its 1 DPS.
 
 WaveDefinition assets optionally override individual waves with scripted groups,
 weighted random pools, exclusions, or mixed ordered/random spawning. Unspecified
@@ -970,6 +972,10 @@ DeveloperConsoleUI routes the current codes listed in `Docs/CODES.md`.
 The item shop contains one box, costing one key to open. `ItemReworkMenuUI`
 provides a zoom, three to five hits, screen shake, a flying lid and an item reveal.
 The box fades as the item appears; shard labels identify their item.
+Box opening shows "Click to open" for pointer input or the current controller
+Interact binding. Pack opening uses "Swipe to open" or that controller binding.
+ControllerMenuNavigation tracks menu input activity through ControllerBindings;
+both hints update while open, and the box hint hides when its reward reveal starts.
 Rewards save before the cosmetic animation. A first copy unlocks level 1;
 a duplicate grants ten item-specific shards. Maxed items have half the relative
 weight (equal odds again when all six are maxed). Shards keep accumulating at max.
@@ -1015,6 +1021,13 @@ not percentage-point additions. Key Specialist pickups also grant +100% additive
 damage for five seconds. Keys fall under gravity, collide with Ground, require
 nearby contact and grant once. The key uses CombatIcons by default; GameUI.KeyIcon
 remains an optional authored override. CombatIcons also supplies status and Adrenaline art.
+GameUI creates a saved-key counter below the coin counter and ItemPickup refreshes
+it immediately after collection. Solo health, XP, coin and key row centers use
+equal vertical spacing; currency images preserve their sprite aspect ratios.
+The gold counter displays the formatted number without a letter suffix.
+Co-op currencies sit above the classic health rows. The key counter stays hidden
+during the core tutorial, uses the existing white-infill font, and needs no new
+scene references.
 
 The permanent shop retains five starting-card slots and three-/six-pack opening,
 and replaces the five basic-stat upgrades with five key-drop levels costing

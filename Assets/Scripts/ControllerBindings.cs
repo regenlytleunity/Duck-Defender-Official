@@ -22,6 +22,33 @@ public static class ControllerBindings
         return null;
     }
     public static Gamepad MenuPad => GamepadAt(0);
+    static bool? _usingController;
+    public static bool UsingController => MenuPad != null && (_usingController ?? true);
+    public static void UpdateMenuInput()
+    {
+        var pad = MenuPad;
+        if (pad == null) _usingController = false;
+        else
+        {
+            if (pad.leftStick.ReadValue().sqrMagnitude > .2f || pad.rightStick.ReadValue().sqrMagnitude > .2f)
+                _usingController = true;
+            foreach (var control in pad.allControls)
+                if (control is ButtonControl button && button.wasPressedThisFrame) { _usingController = true; break; }
+        }
+        var mouse = Mouse.current;
+        if (Keyboard.current?.anyKey.wasPressedThisFrame == true || Touchscreen.current?.primaryTouch.press.isPressed == true ||
+            mouse != null && (mouse.delta.ReadValue().sqrMagnitude > 1 || mouse.scroll.ReadValue().sqrMagnitude > 0 ||
+                mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame))
+            _usingController = false;
+    }
+    public static string OpeningPrompt(string pointerAction)
+    {
+        if (!UsingController) return pointerAction + " to open";
+        string control = Get("Confirm");
+        string label = control == "buttonSouth" ? "A" : control == "buttonEast" ? "B" :
+            control == "buttonWest" ? "X" : control == "buttonNorth" ? "Y" : ControlLabel(control);
+        return "Press (" + label + ") to open";
+    }
     public static string Get(string action)
     {
         MigrateMenuDefaults();

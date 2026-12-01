@@ -113,6 +113,7 @@ public class MainMenuUI : MonoBehaviour
     void Update()
     {
         RefreshShopModal();
+        if (_isSlicingMode) UpdateSliceHint();
         if (_isSlicingMode && Input.GetMouseButton(0))
         {
             PerformSlice();
@@ -427,12 +428,7 @@ void Purchase(int count)
         }
         SliceZone.SetActive(true);
         SliceHelpText.SetActive(true);
-        var sliceHint = SliceHelpText.GetComponent<TMP_Text>();
-        if (sliceHint != null)
-        {
-            sliceHint.text = "Swipe or press " + ControllerBindings.Label("Confirm") + " to open";
-            sliceHint.enableAutoSizing = true;
-        }
+        UpdateSliceHint();
         ContinueButton.gameObject.SetActive(false);
 
         foreach (Transform child in CardRevealCenter) Destroy(child.gameObject);
@@ -441,6 +437,15 @@ void Purchase(int count)
         _sliceStartFrame = Time.frameCount;
         _sliceProgress = 0f;
         _lastMousePos = Input.mousePosition;
+    }
+
+    void UpdateSliceHint()
+    {
+        var hint = SliceHelpText != null ? SliceHelpText.GetComponent<TMP_Text>() : null;
+        if (hint == null) return;
+        hint.text = ControllerBindings.OpeningPrompt("Swipe");
+        hint.enableAutoSizing = true;
+        CoopUIElements.WhiteInfill(hint);
     }
 
     Vector2 _normalPackSize;
