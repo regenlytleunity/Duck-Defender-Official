@@ -1,5 +1,9 @@
 # Rebirth stat scope — September 26, 2026
 
+> Historical report, superseded by Update 14: Rebirth now restores full health and
+> creates a ten-second inferno without stat boosts or an instant screen wipe.
+> See [the current implementation report](UPDATE_14_IMPLEMENTATION.md).
+
 Rebirth's +150% bonus now multiplies the **current upgraded values of eight core stats by 2.5**. This follows your clarification: base damage 10, upgraded to 20, becomes **50**. It replaces the earlier blanket boost to nearly every beneficial numeric stat.
 
 ## Runtime behavior
