@@ -12803,7 +12803,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b30328ceb5d9642f0a87e61bd0ccc2ec, type: 2}
   - {fileID: 11400000, guid: 3c14ed9d713114b6faf4e5debf7a149d, type: 2}
   - {fileID: 11400000, guid: 884eda7a87bfd441ab66a2117e77543f, type: 2}
-  - {fileID: 11400000, guid: 0c97abcc1abee48688de9e6d0550a7ec, type: 2}
   - {fileID: 11400000, guid: ba7c810d964e14d749b432995562340f, type: 2}
   - {fileID: 11400000, guid: a22086439d68949a6965e2b9a1413e95, type: 2}
   - {fileID: 11400000, guid: 65dd9b35966ab4c05a6df95cd57323d1, type: 2}
@@ -20222,6 +20221,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UIFont: {fileID: 11400000, guid: 7adfb0b94645d4b748f53b7240fc4d47, type: 2}
+  ItemBoxBody: {fileID: 0}
+  ItemBoxLid: {fileID: 0}
   MenuPanel: {fileID: 1706774509}
   ShopPanel: {fileID: 2108525618}
   SettingsPanel: {fileID: 1868170033}
@@ -21273,7 +21274,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Version 1.4
+  m_text: 'Version 1.5
 
 
 

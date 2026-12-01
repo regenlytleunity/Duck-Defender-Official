@@ -1952,7 +1952,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b30328ceb5d9642f0a87e61bd0ccc2ec, type: 2}
   - {fileID: 11400000, guid: 3c14ed9d713114b6faf4e5debf7a149d, type: 2}
   - {fileID: 11400000, guid: 884eda7a87bfd441ab66a2117e77543f, type: 2}
-  - {fileID: 11400000, guid: 0c97abcc1abee48688de9e6d0550a7ec, type: 2}
   - {fileID: 11400000, guid: ba7c810d964e14d749b432995562340f, type: 2}
   - {fileID: 11400000, guid: a22086439d68949a6965e2b9a1413e95, type: 2}
   - {fileID: 11400000, guid: 65dd9b35966ab4c05a6df95cd57323d1, type: 2}
@@ -13218,6 +13217,7 @@ MonoBehaviour:
     FreezeDuration: 0
     IsPoisonFeather: 0
     PoisonDPS: 0
+    PoisonDuration: 0
     IsMetalFeather: 0
     BonusKnockback: 0
     IsExplosiveFeather: 0

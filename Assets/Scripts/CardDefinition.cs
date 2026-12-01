@@ -187,7 +187,7 @@ public enum StatType
     ElectricFeatherChainCount,
     BuckshotDamageFraction, MetalDamageFraction, RicochetDamageLoss,
     DuplicatorDamageReduction, ElementalTargetCount, NonFeatherDamage,
-    DashDistance, KeyDropChance
+    DashDistance, KeyDropChance, PoisonFeatherDuration
 }
 
 public enum CardAscension

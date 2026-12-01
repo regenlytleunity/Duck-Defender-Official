@@ -78,8 +78,8 @@ public class FlyingEnemy : EnemyBase
         _currentShootRate = BaseShootRate / (1f + (wave * ShootRateScaling * tierMultiplier));
         _currentShootRate = Mathf.Max(_currentShootRate, MinShootRate);
         
-        _nextShootTime = Time.time + Random.Range(0.5f, _currentShootRate);
-        _nextRetreatTime = Time.time + Random.Range(RetreatInterval * 0.5f, RetreatInterval * 1.5f);
+        _nextShootTime = CombatTime + Random.Range(0.5f, _currentShootRate);
+        _nextRetreatTime = CombatTime + Random.Range(RetreatInterval * 0.5f, RetreatInterval * 1.5f);
         
         if (_animator != null)
         {
@@ -94,7 +94,7 @@ public class FlyingEnemy : EnemyBase
         UpdateRetreatState();
 
         // Check if we're in a "stopped to shoot" frame (only when StopToShoot is enabled)
-        bool isStoppedForShot = StopToShoot && Time.time < _stopMovementUntil;
+        bool isStoppedForShot = StopToShoot && CombatTime < _stopMovementUntil;
         
         Vector2 targetPos;
         
@@ -147,7 +147,7 @@ public class FlyingEnemy : EnemyBase
     {
         if (_isRetreating) return;
         if (_isShooting) return;
-        if (Time.time < _nextShootTime) return;
+        if (CombatTime < _nextShootTime) return;
         
         // Check range to player
         float distanceToPlayer = Vector2.Distance(transform.position, PlayerTarget.position);
@@ -160,18 +160,18 @@ public class FlyingEnemy : EnemyBase
     {
         if (_isRetreating)
         {
-            if (Time.time >= _retreatEndTime)
+            if (CombatTime >= _retreatEndTime)
             {
                 _isRetreating = false;
-                _nextRetreatTime = Time.time + RetreatInterval;
+                _nextRetreatTime = CombatTime + RetreatInterval;
             }
         }
         else
         {
-            if (Time.time >= _nextRetreatTime)
+            if (CombatTime >= _nextRetreatTime)
             {
                 _isRetreating = true;
-                _retreatEndTime = Time.time + RetreatDuration;
+                _retreatEndTime = CombatTime + RetreatDuration;
             }
         }
     }
@@ -179,12 +179,12 @@ public class FlyingEnemy : EnemyBase
     private void ShootAtPlayer()
     {
         _isShooting = true;
-        _nextShootTime = Time.time + _currentShootRate;
+        _nextShootTime = CombatTime + _currentShootRate;
         
         // If StopToShoot is enabled, lock movement for the duration of the stop
         if (StopToShoot)
         {
-            _stopMovementUntil = Time.time + StopDurationOnShoot;
+            _stopMovementUntil = CombatTime + StopDurationOnShoot;
         }
 
         if (_animator != null)
@@ -210,6 +210,7 @@ public class FlyingEnemy : EnemyBase
             float finalAngle = baseAngle + inaccuracy;
             
             bullet.transform.rotation = Quaternion.Euler(0, 0, finalAngle);
+            bullet.GetComponent<EnemyProjectile>()?.Configure(IsElite, 2, this);
             bullet.SetActive(true);
         }
 

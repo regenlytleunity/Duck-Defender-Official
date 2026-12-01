@@ -128,14 +128,6 @@ public class AscensionEffects : MonoBehaviour
     }
     public void Rebirth()
     {
-        Camera camera = Camera.main;
-        if (camera == null) return;
-        EnemyBase.CopyActiveEnemies(_damageTargets);
-        foreach (var enemy in _damageTargets)
-        {
-            if (enemy == null || !enemy.IsAlive) continue;
-            Vector3 viewport = camera.WorldToViewportPoint(enemy.transform.position);
-            if (viewport.z > 0 && viewport.x >= 0 && viewport.x <= 1 && viewport.y >= 0 && viewport.y <= 1) enemy.Defeat(_stats);
-        }
+        ItemArea.RebirthInferno(_stats);
     }
 }

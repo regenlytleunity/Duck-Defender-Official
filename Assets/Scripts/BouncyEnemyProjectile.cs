@@ -12,13 +12,15 @@ public class BouncyEnemyProjectile : MonoBehaviour
     public float MaxLifetime = 8;
     public float VisualRotationFactor = 30;
     public bool DebugMode;
-    [Header("Poison")]
+    [Header("Injured cloud (legacy serialized names retained)")]
     [Range(0, 1)] public float PoisonChance = .5f;
     public float CloudDuration = 1;
     public float CloudRadius = 1;
     public Color PoisonColor = new Color(.5f, 1, .3f);
     public Color BounceColor = new Color(1, .7f, .3f);
 
+    EnemyBase _attacker;
+    float _damageMultiplier = 1;
     Rigidbody2D _rb;
     CircleCollider2D _circleCollider;
     SpriteRenderer _sprite;
@@ -40,8 +42,9 @@ public class BouncyEnemyProjectile : MonoBehaviour
     }
 
     public void Launch(Vector2 velocity) { Launch(velocity, false); }
-    public void Launch(Vector2 velocity, bool bouncing)
+    public void Launch(Vector2 velocity, bool bouncing, EnemyBase attacker = null)
     {
+        _attacker = attacker; _damageMultiplier = attacker != null ? attacker.AttackDamageMultiplier : 1;
         _pendingLaunchVelocity = velocity;
         _bouncing = bouncing;
         _hasPendingLaunch = true;
@@ -118,14 +121,15 @@ public class BouncyEnemyProjectile : MonoBehaviour
         if (wall != null) { wall.TakeDamage(Damage); Deactivate(); return; }
         var health = other.GetComponentInParent<PlayerHealth>();
         if (health == null) return;
-        if (health.TryTakeDamage(Damage) && !_bouncing && !_cloud && Random.value < PoisonChance)
-            health.ApplyLobberPoison();
+        if (health.TryTakeDamage(Damage * _damageMultiplier, false, _attacker))
+            health.ApplyInjured(_attacker);
         Deactivate();
     }
 
     void Deactivate() { gameObject.SetActive(false); }
     void OnDisable()
     {
+        _attacker = null; _damageMultiplier = 1;
         _isActive = _hasPendingLaunch = _cloud = false;
         if (_rb != null) { _rb.linearVelocity = Vector2.zero; _rb.gravityScale = 0; }
         transform.localScale = _baseScale;

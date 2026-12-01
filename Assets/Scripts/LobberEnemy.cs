@@ -72,7 +72,7 @@ public class LobberEnemy : EnemyBase
         if (_volleyActive)
         {
             Rb.linearVelocity = new Vector2(0, Rb.linearVelocity.y);
-            _volleyTimer += Time.fixedDeltaTime;
+            _volleyTimer += AttackDeltaTime;
             if (_volleyTimer >= (_secondShot ? EliteShotDelay : ShotWindup))
             {
                 FireProjectile(_secondShot);
@@ -81,7 +81,7 @@ public class LobberEnemy : EnemyBase
                     _secondShot = true; _volleyTimer = 0;
                     _aimPosition = TargetCollider != null ? TargetCollider.bounds.center : PlayerTarget.position;
                 }
-                else { _volleyActive = false; _nextShootTime = Time.time + _currentShootRate; }
+                else { _volleyActive = false; _nextShootTime = CombatTime + _currentShootRate; }
             }
             return;
         }
@@ -91,7 +91,7 @@ public class LobberEnemy : EnemyBase
         if (_state == LobberState.Approaching && horizontalDist <= FiringRange)
         {
             _state = LobberState.Engaging;
-            _nextShootTime = Time.time + FirstShotDelay;
+            _nextShootTime = CombatTime + FirstShotDelay;
         }
         else if (_state == LobberState.Engaging && horizontalDist > DisengageRange)
         {
@@ -123,7 +123,7 @@ public class LobberEnemy : EnemyBase
         Rb.linearVelocity = new Vector2(0, Rb.linearVelocity.y);
         SetMovingAnimation(false);
         
-        if (Time.time >= _nextShootTime)
+        if (CombatTime >= _nextShootTime)
         {
             _volleyActive = true; _secondShot = false; _volleyTimer = 0;
             _aimPosition = TargetCollider != null ? TargetCollider.bounds.center : PlayerTarget.position;
@@ -158,7 +158,7 @@ public class LobberEnemy : EnemyBase
         BouncyEnemyProjectile bouncy = projectile.GetComponent<BouncyEnemyProjectile>();
         if (bouncy != null)
         {
-            bouncy.Launch(launchVelocity, bouncing);
+            bouncy.Launch(launchVelocity, bouncing, this);
         }
         
         projectile.SetActive(true);

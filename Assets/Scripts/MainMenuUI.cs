@@ -92,6 +92,22 @@ public class MainMenuUI : MonoBehaviour
             (GetComponent<ShopUpdateUI>() ?? gameObject.AddComponent<ShopUpdateUI>()).Initialize(this);
             ShopManager.Instance.OnCollectionChanged += RefreshBalances;
         }
+        SpaceMainButtons();
+    }
+
+    void SpaceMainButtons()
+    {
+        if (MenuPanel == null) return;
+        var parent = MenuPanel.GetComponent<RectTransform>();
+        string[] names = { "PlayButton", "ShopButton", "IndexButton", "HostButton", "JoinButton", "RankedButton" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            var button = parent.Find(names[i]) as RectTransform;
+            if (button == null) continue;
+            Vector3 position = button.localPosition;
+            position.y = parent.rect.yMin + parent.rect.height * Mathf.Lerp(.805f, .15f, i / 5f) + (button.pivot.y - .5f) * button.rect.height;
+            button.localPosition = position;
+        }
     }
 
     void Update()

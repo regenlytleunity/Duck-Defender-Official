@@ -173,16 +173,21 @@ public class ItemReworkMenuUI : MonoBehaviour
     IEnumerator Reveal()
     {
         _opening = true; _strike.interactable = false;
+        var fade = _strike.GetComponent<CanvasGroup>();
+        if (fade == null) fade = _strike.gameObject.AddComponent<CanvasGroup>();
+        var icon = CoopUIElements.Panel(_box, "Revealed item", new Vector2(.43f, .43f), new Vector2(.57f, .65f), Color.clear).GetComponent<Image>();
+        icon.sprite = ItemCatalog.Icon(_reward); icon.preserveAspect = true; icon.raycastTarget = false;
         for (float elapsed = 0; elapsed < .6f; elapsed += Time.unscaledDeltaTime)
         {
+            float progress = Mathf.Clamp01(elapsed / .6f);
             _lid.anchoredPosition = new Vector2(elapsed * 180, elapsed * 500);
             _lid.localEulerAngles = new Vector3(0, 0, -elapsed * 100);
+            fade.alpha = 1 - progress;
+            icon.color = new Color(1, 1, 1, progress);
             yield return null;
         }
-        _lid.gameObject.SetActive(false);
-        var icon = CoopUIElements.Panel(_box, "Revealed item", new Vector2(.43f, .43f), new Vector2(.57f, .65f), Color.white).GetComponent<Image>();
-        icon.sprite = ItemCatalog.Icon(_reward); icon.preserveAspect = true;
-        _boxResult.text = ItemCatalog.Names[_reward] + (_duplicate ? "\n+10 shards" : "\nUnlocked");
+        fade.alpha = 0; _strike.gameObject.SetActive(false); icon.color = Color.white;
+        _boxResult.text = ItemCatalog.Names[_reward] + (_duplicate ? "\n+10 " + ItemCatalog.Names[_reward] + " shards" : "\nUnlocked");
         var close = CoopUIElements.Button(_box, "Continue", new Vector2(.72f, .05f), new Vector2(.95f, .16f), () => { HideBox(); _menu.ShowPanel(_menu.ShopPanel); });
         _opening = false;
         UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(close.gameObject);

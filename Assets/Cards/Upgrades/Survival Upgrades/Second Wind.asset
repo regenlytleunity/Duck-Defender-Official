@@ -42,10 +42,9 @@ MonoBehaviour:
   MaxLevel: 6
   Ascension: 18
   AscendedName: Rebirth
-  AscendedDescription: Once per run, lethal damage restores full health, defeats
-    on-screen enemies, and multiplies current fire rate, feather size, max health,
-    normal feather count, movement speed, acceleration, jump height, and feather
-    damage by 2.5. Other upgrade stats are unchanged.
+  AscendedDescription: Once per run, lethal damage restores full health and ignites
+    the screen for 10 seconds. Enemies in the inferno burn for 10% maximum health
+    per second. Grants 5 seconds of invulnerability.
   AscendedIcon: {fileID: 0}
   AscensionCost: 1000
   AscensionRetainsBase: 0

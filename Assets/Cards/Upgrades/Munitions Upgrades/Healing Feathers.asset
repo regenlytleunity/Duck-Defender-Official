@@ -21,7 +21,7 @@ MonoBehaviour:
   PackCategory: 0
   Modifiers:
   - StatType: 9
-    BaseAmount: 10
+    BaseAmount: 15
     AmountPerShopLevel: -1
     StackMode: 0
     InRunStackAmount: 0
@@ -36,9 +36,9 @@ MonoBehaviour:
   MaxLevel: 6
   Ascension: 3
   AscendedName: Vampire
-  AscendedDescription: Defeated enemies drop a healing orb restoring 10% of maximum
-    health.
+  AscendedDescription: Every 10 attacks, fires a healing feather that heals 1 health
+    and applies Bleeding until death (5% maximum health per second).
   AscendedIcon: {fileID: 0}
   AscensionCost: 1000
-  AscensionRetainsBase: 0
+  AscensionRetainsBase: 1
   BaseCost: 100

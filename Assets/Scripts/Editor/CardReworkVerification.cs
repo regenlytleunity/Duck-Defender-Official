@@ -231,7 +231,7 @@ public static class CardReworkVerification
             Near(stats.CalculateDamage(10, false), 16.8f, "non-feather flat damage before percent");
             Near(stats.CalculateDamage(10, true, 1, -.5f), 9, "duplicator penalty shares additive bucket");
             stats.RebirthStatBonus = PlayerStats.RebirthBonus;
-            Near(stats.CalculateDamage(10, true), 35, "Rebirth multiplies upgraded feather damage by 2.5");
+            Near(stats.CalculateDamage(10, true), 14, "legacy Rebirth bonus no longer multiplies feather damage");
             Near(stats.CalculateDamage(10, false), 16.8f, "Rebirth leaves non-feather upgrade damage unchanged");
             VerifyRebirthScope();
             var projectile = Component<Projectile>();
@@ -319,24 +319,16 @@ public static class CardReworkVerification
             int previousHealth = health.MaxHealth;
 
             stats.RebirthStatBonus = PlayerStats.RebirthBonus;
-            Call(health, "ApplyRebirthHealthBoost");
-            Near(weapon.FeatherDamage(), previousDamage * 2.5f, "current damage 20 becomes 50");
-            Near(weapon.EffectiveFireInterval, .16f / 2.5f, "current fire rate is 2.5 times faster");
-            Near((float)Call(weapon, "GetCurrentFeatherSize"), previousSize * 2.5f, "current feather size is multiplied");
-            Check(weapon.EffectiveParallelProjectiles == 5, "current normal feather count is multiplied");
-            Check(weapon.EffectiveSpreadProjectiles == 7, "core spread count is multiplied but temporary bonus feathers stay at two");
-            Near(controller.EffectiveMaxSpeed, previousSpeed * 2.5f, "current move speed is multiplied");
-            Near(controller.EffectiveAcceleration, 250, "current acceleration is multiplied");
-            Near(controller.EffectiveJumpForce * controller.EffectiveJumpForce / previousHeightFactor, 2.5f, "jump apex factor is 2.5, not 6.25");
-            Check(health.MaxHealth == Mathf.RoundToInt(previousHealth * 2.5f) && health.CurrentHealth == health.MaxHealth, "upgraded maximum health receives multiplier and fills");
-            Call(health, "ApplyRebirthHealthBoost");
-            Check(health.MaxHealth == 60, "health multiplier does not compound on repeated recalculation");
-            health.AddMaxHealth(4); Check(health.MaxHealth == 72, "later core health upgrades retain multiplier");
-            var roundedHealth = Component<PlayerHealth>(); roundedHealth.MaxHealth = 5; roundedHealth.AddMaxHealthPercent(.1f);
-            Check(roundedHealth.MaxHealth == 6, "health upgrades round before revival");
-            Call(roundedHealth, "ApplyRebirthHealthBoost");
-            Check(roundedHealth.MaxHealth == 15, "Rebirth multiplies the current rounded maximum health");
-            stats.FeatherSize += .4f; Near((float)Call(weapon, "GetCurrentFeatherSize"), 5, "later core feather size upgrades retain multiplier");
+            Near(weapon.FeatherDamage(), previousDamage, "Rebirth no longer boosts damage");
+            Near(weapon.EffectiveFireInterval, .16f, "Rebirth no longer boosts fire rate");
+            Near((float)Call(weapon, "GetCurrentFeatherSize"), previousSize, "Rebirth no longer boosts feather size");
+            Check(weapon.EffectiveParallelProjectiles == 2 && weapon.EffectiveSpreadProjectiles == 4, "Rebirth no longer boosts feather count");
+            Near(controller.EffectiveMaxSpeed, previousSpeed, "Rebirth no longer boosts move speed");
+            Near(controller.EffectiveAcceleration, 100, "Rebirth no longer boosts acceleration");
+            Near(controller.EffectiveJumpForce * controller.EffectiveJumpForce, previousHeightFactor, "Rebirth no longer boosts jump height");
+            Check(health.MaxHealth == previousHealth, "Rebirth no longer boosts max health");
+            health.AddMaxHealth(4); Check(health.MaxHealth == 29, "later health upgrades use ordinary scaling");
+            stats.FeatherSize += .4f; Near((float)Call(weapon, "GetCurrentFeatherSize"), 2, "later feather size upgrades use ordinary scaling");
 
             Near(stats.CalculateDamage(10, false), 20, "standalone upgrade damage receives no Rebirth multiplier");
             var data = new Projectile.BallisticData { Damage = 10, Speed = 20, Knockback = 3, BonusKnockback = 2,
@@ -387,7 +379,7 @@ public static class CardReworkVerification
         Check(cards.Single(c => c.ID == "gad_feather_duplicator").AscensionRetainsBase && weapon.ParallelProjectiles == 2, "Divine Duplicator keeps the parallel pair");
         Near(stats.DuplicatorDamageReduction, .25f, "Divine Duplicator keeps level-six duplicate penalty");
         Near(stats.ProtectorInterval, 20, "Defender cooldown");
-        Near(PlayerStats.RebirthBonus, 1.5f, "Rebirth grants 150 percent");
+        Near(stats.RebirthStatMultiplier, 1, "Rebirth has no stat multiplier");
 
         var area = Component<AscensionArea>();
         var areaCollider = area.gameObject.AddComponent<CircleCollider2D>();

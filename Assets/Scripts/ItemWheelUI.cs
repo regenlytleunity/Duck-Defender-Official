@@ -23,7 +23,7 @@ public class ItemWheelUI : MonoBehaviour
         {
             var quarter = CoopUIElements.Panel(_wheel, "Quarter " + (i + 1), Vector2.zero, Vector2.one, Color.white).GetComponent<UnityEngine.UI.Image>();
             quarter.sprite = ItemArea.Circle; quarter.type = UnityEngine.UI.Image.Type.Filled; quarter.fillMethod = UnityEngine.UI.Image.FillMethod.Radial360; quarter.fillOrigin = 2; quarter.fillAmount = .5f;
-            quarter.rectTransform.localEulerAngles = new Vector3(0, 0, 90 - i * 180); quarter.raycastTarget = false; _quarters[i] = quarter;
+            quarter.rectTransform.localEulerAngles = new Vector3(0, 0, 180 - i * 180); quarter.raycastTarget = false; _quarters[i] = quarter;
             var icon = CoopUIElements.Panel(_wheel, "Item icon", positions[i] - Vector2.one * .11f, positions[i] + Vector2.one * .11f, Color.white).GetComponent<UnityEngine.UI.Image>();
             icon.preserveAspect = true; icon.raycastTarget = false; _icons[i] = icon;
             _keys[i] = CoopUIElements.Text(_wheel, "", positions[i] + new Vector2(-.14f, -.2f), positions[i] + new Vector2(.14f, -.1f), 16);
@@ -73,7 +73,14 @@ public class ItemWheelUI : MonoBehaviour
         _mobile.gameObject.SetActive(alive && TutorialDirector.AllowItems && _items.HadEquippedItems && MobileInputController.Instance != null && MobileInputController.Instance.IsMobileEnabled);
         if (Camera.main != null)
         {
-            Vector2 screen = Camera.main.WorldToScreenPoint(transform.position + Vector3.up * 3);
+            Vector3 anchor = transform.position + Vector3.up * 3;
+            var status = _player.Health.Status;
+            if (status != null && status.Count > 0)
+            {
+                float wheelRadius = _wheel.rect.height * .5f * _canvas.lossyScale.y * Camera.main.orthographicSize * 2 / Mathf.Max(1, Screen.height);
+                anchor.y = Mathf.Max(anchor.y, status.IconTop + wheelRadius + .25f);
+            }
+            Vector2 screen = Camera.main.WorldToScreenPoint(anchor);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas, screen, null, out var position);
             position.x = Mathf.Clamp(position.x, _canvas.rect.xMin + 110, _canvas.rect.xMax - 110);
             position.y = Mathf.Clamp(position.y, _canvas.rect.yMin + 110, _canvas.rect.yMax - 110);

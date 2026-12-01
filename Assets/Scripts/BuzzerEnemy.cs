@@ -40,7 +40,7 @@ public class BuzzerEnemy : EnemyBase
         base.Initialize(wave);
         if (Rb != null) Rb.gravityScale = 0;
         _animator = GetComponent<FlyingEnemyAnimator>();
-        _nextShootTime = Time.time + .5f;
+        _nextShootTime = CombatTime + .5f;
     }
 
     protected override void Move()
@@ -49,12 +49,12 @@ public class BuzzerEnemy : EnemyBase
         Rb.linearVelocity = Vector2.zero;
         if (_windingUp)
         {
-            _windupElapsed += Time.fixedDeltaTime;
+            _windupElapsed += AttackDeltaTime;
             if (_windupElapsed >= ShotWindup)
             {
                 Fire();
                 _windingUp = false;
-                _nextShootTime = Time.time + Mathf.Max(.1f, BaseShootRate);
+                _nextShootTime = CombatTime + Mathf.Max(.1f, BaseShootRate);
             }
             return;
         }
@@ -63,7 +63,7 @@ public class BuzzerEnemy : EnemyBase
         Vector2 offset = target - (Vector2)transform.position;
         float speed = CurrentSpeed * PlayerStats.ProjectileSpeedFactor(transform.position);
         Rb.linearVelocity = offset.normalized * Mathf.Min(speed, offset.magnitude / Mathf.Max(.1f, MoveSmoothing));
-        if (Time.time >= _nextShootTime && Vector2.Distance(transform.position, PlayerTarget.position) <= ShootRange)
+        if (CombatTime >= _nextShootTime && Vector2.Distance(transform.position, PlayerTarget.position) <= ShootRange)
         {
             _windingUp = true;
             _windupElapsed = 0;
@@ -81,7 +81,7 @@ public class BuzzerEnemy : EnemyBase
         if (projectile == null) return;
         Vector2 direction = _aimPosition - (Vector2)transform.position;
         bullet.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg));
-        projectile.Configure(IsElite, SlowDuration);
+        projectile.Configure(IsElite, SlowDuration, this);
         bullet.SetActive(true);
         AudioManager.Instance?.PlaySFX("Flying_Enemy_Shoot");
     }
@@ -118,12 +118,12 @@ public class BuzzerEnemy : EnemyBase
             {
                 var body = player.GetComponent<Collider2D>();
                 if (player.Alive && body != null && Vector2.Distance(body.ClosestPoint(transform.position), transform.position) <= CrashExplosionRadius)
-                    player.Health.TryTakeDamage(1);
+                    player.Health.TryTakeDamage(AttackDamageMultiplier, false, this);
             }
         }
         else if (TargetHealth != null && TargetCollider != null &&
             Vector2.Distance(TargetCollider.ClosestPoint(transform.position), transform.position) <= CrashExplosionRadius)
-            TargetHealth.TryTakeDamage(1);
+            TargetHealth.TryTakeDamage(AttackDamageMultiplier, false, this);
         if (CrashExplosionPrefab != null) ObjectPooler.SpawnEffect(CrashExplosionPrefab, transform.position, Quaternion.identity);
         CompleteDeath();
     }

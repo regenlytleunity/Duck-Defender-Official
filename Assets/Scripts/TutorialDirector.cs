@@ -44,7 +44,7 @@ public partial class TutorialDirector : MonoBehaviour
     public static bool CapturesContinue => Instance != null && Instance._lastPrompt != null && Instance._next != null;
     public static bool BlocksMenuSubmit => CapturesContinue || SkipConfirmationOpen || _continueConsumedFrame == Time.frameCount;
     public static void ConsumeContinueInput() => _continueConsumedFrame = Time.frameCount;
-    static UnityEngine.InputSystem.Gamepad ContinuePad
+    public static UnityEngine.InputSystem.Gamepad ContinuePad
     {
         get
         {
@@ -53,19 +53,19 @@ public partial class TutorialDirector : MonoBehaviour
             return null;
         }
     }
-    public static bool ContinueHeld => ControllerBindings.Held(ContinuePad, "Confirm") || Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter) || Input.touchCount > 0;
+    public static bool ContinueHeld => ControllerBindings.Held(ContinuePad, "Confirm") || Input.GetKey(KeyCode.E) || Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter) || Input.touchCount > 0;
     public static bool ContinuePressed
     {
         get
         {
             if (SkipConfirmationOpen) return false;
-            if (ControllerBindings.Pressed(ContinuePad, "Confirm") || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) return true;
+            if (ControllerBindings.Pressed(ContinuePad, "Confirm") || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) return true;
             for (int i = 0; i < Input.touchCount; i++) if (Input.GetTouch(i).phase == TouchPhase.Began) return true;
             return false;
         }
     }
     public static string ContinueHint => ContinuePad != null ? "Press " + ControllerBindings.Label("Confirm") + " to continue" :
-        MobileInputController.Instance != null && MobileInputController.Instance.IsMobileEnabled ? "Tap to continue" : "Press Enter to continue";
+        MobileInputController.Instance != null && MobileInputController.Instance.IsMobileEnabled ? "Tap to continue" : "Continue [E / Enter]";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Initialize()

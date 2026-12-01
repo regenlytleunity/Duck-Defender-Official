@@ -814,13 +814,16 @@ walls immediately on acquisition and then every 20 seconds.
 PlayerStats.CalculateDamage combines flat damage with an additive percentage bucket.
 Explicit projectile ratios, crits and bounce falloff apply afterward. EnemyBase maintains
 an active enemy registry and fractional damage remainder for area effects/poison.
-PlayerHealth handles Rebirth once per run. Its +150% boost multiplies current upgraded
-fire rate, feather size, maximum health, normal feather count, movement speed,
-acceleration, jump height and feather damage by 2.5. Only those core stats receive the
-multiplier, including later acquisitions; upgrade-specific strengths, cooldowns,
-counts, ranges and rewards remain unchanged. Jump impulse scales by sqrt(2.5), with
-gravity unchanged. PlayerHealth keeps the health multiplier separate from ordinary
-percentage bonuses; PlayerStats.CalculateDamage applies Rebirth only to feather damage.
+PlayerHealth handles Rebirth once per run: lethal damage restores full health, clears
+current debuffs and creates a ten-second screen-bounded inferno through ItemArea.
+Its existing five-second hit protection remains; Rebirth grants no stat multiplier
+and no instant screen wipe. Legacy serialized bonus fields are inert.
+CombatStatus supplies shared player/enemy debuffs with fixed potency, source-specific
+durations, nonstacking refreshes, ordered four-icon rows and a separate larger Marked
+icon. Absolute Zero applies Chilled for five seconds after thaw. Damage-over-time
+bypasses direct-hit critical logic; Marked doubles every direct hit exactly once.
+Thorns retaliates against the damaging melee/projectile attacker, not contact alone.
+Vampire healing feathers apply permanent Bleeding; enemy deaths no longer drop its orbs.
 LevelUpUI queues multiple earned level choices. Damage-dealing
 area loops copy the active enemy registry into reusable per-effect buffers so death
 callbacks cannot invalidate iteration.
@@ -948,9 +951,9 @@ Owns permanent economy and collection/upgrading behavior.
 
 ### Collection and pack wiring
 
-MainMenu's ShopManager contains 48 collection cards, including the rare Gadget
+MainMenu's ShopManager contains 47 collection cards, including the rare Gadget
 Key Finder, and omits the four Basic cards. SampleScene's CardManager registers
-all 52. Basics remain run-only upgrades. Eight starter cards unlock on a new profile.
+all 51. Hypersonic is removed from both registries and saved loadouts. Basics remain run-only upgrades. Eight starter cards unlock on a new profile.
 Cards retain six collection levels and their rarity-specific gold/copy costs.
 All ascensions cost 10 keys. Max-level duplicates and leftover copies grant nothing.
 Within each pack rarity pool, maximum-level cards have half the relative draw weight.
@@ -966,14 +969,17 @@ DeveloperConsoleUI routes the current codes listed in `Docs/CODES.md`.
 `ShopUpdateUI` retains three tabs, the original font and authored pack art.
 The item shop contains one box, costing one key to open. `ItemReworkMenuUI`
 provides a zoom, three to five hits, screen shake, a flying lid and an item reveal.
+The box fades as the item appears; shard labels identify their item.
 Rewards save before the cosmetic animation. A first copy unlocks level 1;
 a duplicate grants ten item-specific shards. Maxed items have half the relative
-weight (equal odds again when all four are maxed). Shards keep accumulating at max.
+weight (equal odds again when all six are maxed). Shards keep accumulating at max.
 Optional MainMenuUI ItemBoxBody/ItemBoxLid sprites replace the runtime placeholders.
 
-Only Bomb (ID 1), Healing Potion (2), Battle Banner (4) and Experience Potion (7)
-are available. Stable legacy IDs remain reserved. Items have levels 1-10 and use
-the shard/gold tables in ItemCatalog. `LoadoutPanel` supplies two equip slots,
+Bomb (ID 1), Healing Potion (2), Battle Banner (4), Experience Potion (7),
+Sawblade (9) and Adrenaline (13) are available. Stable legacy IDs remain reserved. Items have levels 1-10 and use
+the shard/gold tables in ItemCatalog. `LoadoutPanel` shows four items per page,
+with Sawblade and Adrenaline on page two; undiscovered items are locked silhouettes.
+It supplies two equip slots,
 upgrade/Info menus and five-row pages covering all ten upgrade descriptions and
 costs, with the current level outlined. A player cannot equip the same item twice;
 co-op players may independently equip the same host-owned unlock. Simple co-op
@@ -982,7 +988,7 @@ suppresses item/starting-card loadouts while preserving their saved selections.
 `PlayerItems` snapshots item levels at run start. Items are reusable, retain their
 slots, and start cooldown only after the last charge is used. Cooldown refills all
 charges. Starting cards still use CardManager's existing per-player application/history.
-`ItemWheelUI` displays two halves, charge counts and greyed icons with cooldown
+`ItemWheelUI` displays left/right halves, moves above active debuff icons, and shows charge counts and greyed icons with cooldown
 seconds. Keyboard 1/2 and D-pad left/right select slots; right-click/RB uses them.
 Mobile has two slot buttons and Use. Hold Use previews the bomb trajectory;
 release throws, while switching slots or pausing cancels the pending throw.
@@ -995,6 +1001,10 @@ segments for seven or ten seconds. Banners last thirty seconds; the strongest
 active buff applies and level 10 retains effects after leaving until expiry.
 XP potions grant a fraction of the entire next-level XP cost, plus temporary team
 XP and personal movement/jump-height bonuses at the specified levels.
+`ItemSawblade` travels along the ground, with level-dependent piercing, reverse
+and delayed volleys, knock-up/stun, and level-ten airborne ricochet/Bleeding.
+`PlayerItems` owns Adrenaline's timed direct-damage and feather-fire-rate multiplier
+and healing, including the stronger opening five seconds at levels 7-9.
 Old item implementations remain dormant for source compatibility and are excluded
 from unlocks, boxes, equip menus and the usable-item switch.
 
@@ -1003,7 +1013,8 @@ chances. Relative bonuses add: permanent upgrade 4% per level (five levels),
 Key Finder 5-30%, or Key Specialist 50%. Thus combined maxima are +50% or +70%,
 not percentage-point additions. Key Specialist pickups also grant +100% additive
 damage for five seconds. Keys fall under gravity, collide with Ground, require
-nearby contact and grant once. GameUI.KeyIcon can replace the gold-circle placeholder.
+nearby contact and grant once. The key uses CombatIcons by default; GameUI.KeyIcon
+remains an optional authored override. CombatIcons also supplies status and Adrenaline art.
 
 The permanent shop retains five starting-card slots and three-/six-pack opening,
 and replaces the five basic-stat upgrades with five key-drop levels costing
@@ -1040,7 +1051,8 @@ Completed objectives and informational prompts require a fresh Interact press
 protection. Prompts wait during modal offers/tips and device disconnection.
 Speech-box prompts stay at one fixed top position across gameplay and menus, with a 76%-opaque dark background, original white bitmap text and a shadow. Full text is laid out before typewriter reveal. After the reveal they linger for a length-dependent 5–11 seconds, then collapse right toward the duck in 0.2 seconds. The bubble stays at its authored opacity during collapse, and the tail has a matching translucent fill and outline. Completing an objective or using Show tutorial restores the text. The existing duck is 44% of canvas height at (94%, 53%), leaving its complete head and eye onscreen; it hides with the text. Continue accepts pointer input and a fresh Interact press, with the shared yellow selection frame around the revealed button.
 `TutorialDirector.Controls.cs` provides Show tutorial (default T or controller Y, rebindable in existing settings) and a bottom-right Skip tutorial button (controller X by default). Holding the keyboard Show tutorial key for 0.85 seconds also opens the skip confirmation. The modal pauses gameplay, defaults to Keep playing and requires released input before confirmation. Confirming skips core and item lessons, preserves earned resources without granting rewards, and returns to MainMenu.
-Enemy tips also require Interact during protected tutorial runs.
+Enemy tips use a real Continue button and a fresh E/Enter/controller Confirm press,
+without a timed dismissal delay. Tutorial Continue also accepts E.
 
 Fresh profiles opt into `TutorialProgress.Version = 1`. After movement and jumping,
 players aim and shoot five dartboards in one lesson. Two fixed-XP enemies drop

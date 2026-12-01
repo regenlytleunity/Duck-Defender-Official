@@ -21,11 +21,11 @@ public sealed class LoadoutPanel
     TMP_Text _message;
     int _page, _focus;
     int _layoutIndex = 1;
-    int Columns => _layoutIndex == 0 ? 3 : _layoutIndex == 1 ? (CardsMode ? 3 : 2) : Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(EntryCount * 1.6f)));
-    int Rows => _layoutIndex == 0 ? 1 : _layoutIndex == 1 ? 2 : Mathf.Max(1, Mathf.CeilToInt(EntryCount / (float)Columns));
+    int Columns => !CardsMode ? 2 : _layoutIndex == 0 ? 3 : _layoutIndex == 1 ? (CardsMode ? 3 : 2) : Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(EntryCount * 1.6f)));
+    int Rows => !CardsMode ? 2 : _layoutIndex == 0 ? 1 : _layoutIndex == 1 ? 2 : Mathf.Max(1, Mathf.CeilToInt(EntryCount / (float)Columns));
     int EntryCount => CardsMode ? _cards.Count : ItemCatalog.Available.Length;
     int PerPage => Columns * Rows;
-    public string LayoutLabel => _layoutIndex == 2 ? "LAYOUT: ALL" : "LAYOUT: " + Columns + " x " + Rows;
+    public string LayoutLabel => !CardsMode ? "LAYOUT: 2 x 2" : _layoutIndex == 2 ? "LAYOUT: ALL" : "LAYOUT: " + Columns + " x " + Rows;
     UnityEngine.UI.Button _returnFocus;
     string _returnFocusName;
     Vector3 _returnFocusPosition;
@@ -43,6 +43,7 @@ public sealed class LoadoutPanel
     public void ShowCards(bool cards) { CardsMode = cards; _page = 0; Rebuild(); }
     public void CycleLayout()
     {
+        if (!CardsMode) return;
         int first = _page * PerPage;
         _layoutIndex = (_layoutIndex + 1) % 3;
         _page = first / PerPage;
@@ -112,16 +113,19 @@ public sealed class LoadoutPanel
             TutorialGuidance.Attach((RectTransform)button.transform);
         var text = button.GetComponentInChildren<TMP_Text>(); text.fontSizeMax = 21; text.fontSizeMin = 12;
         text.text = slot >= 0 ? "Slot " + (slot + 1) + (id == 0 ? "\nEmpty" : "\n" + ItemCatalog.Names[id]) : ItemCatalog.Names[id] + "\n" + (_shop.Progress.ItemLevels[id] > 0 ? "Level " + _shop.Progress.ItemLevels[id] : "Locked");
+        bool locked = slot < 0 && _shop.Progress.ItemLevels[id] <= 0;
+        if (locked) text.text = "Undiscovered\nLocked";
         if (slot < 0) _itemAvailability[id] = text;
         CoopUIElements.Stretch(text.rectTransform, new Vector2(.02f, 0), new Vector2(.98f, .38f));
         var icon = CoopUIElements.Panel(button.transform, "Icon", new Vector2(.24f, .39f), new Vector2(.76f, .96f), Color.white).GetComponent<UnityEngine.UI.Image>();
         icon.sprite = ItemCatalog.Icon(id); icon.enabled = icon.sprite != null; icon.preserveAspect = true; icon.raycastTarget = false;
+        if (locked) { icon.color = Color.black; button.interactable = false; return; }
         BindDrag(button.gameObject, false, slot, icon.sprite, () => OpenItem(id, slot), destination => slot >= 0 ? _shop.MoveEquipment(false, slot, destination, Seat) : _shop.EquipItem(id, destination, Seat), () => _shop.EquipItem(0, slot, Seat));
     }
     public void RefreshItemAvailability()
     {
         foreach (var pair in _itemAvailability)
-            if (pair.Value != null) pair.Value.text = ItemCatalog.Names[pair.Key] + "\n" + (_shop.Progress.ItemLevels[pair.Key] > 0 ? "Level " + _shop.Progress.ItemLevels[pair.Key] : "Locked");
+            if (pair.Value != null) pair.Value.text = _shop.Progress.ItemLevels[pair.Key] > 0 ? ItemCatalog.Names[pair.Key] + "\nLevel " + _shop.Progress.ItemLevels[pair.Key] : "Undiscovered\nLocked";
     }
     public UnityEngine.UI.Button MiniCard(Transform parent, string id, Vector2 min, Vector2 max, int slot, bool equipped)
     {
@@ -180,7 +184,7 @@ public sealed class LoadoutPanel
             ModalButton("Equip to slot " + (i + 1), () => Change(() => _shop.EquipItem(id, target, Seat))).interactable = level > 0;
         }
         string price = level <= 0 ? "Locked" : level >= 10 ? "MAXED" :
-            "Upgrade | Level " + level + "\n" + _shop.Progress.ItemShards[id] + "/" + ItemCatalog.ShardCosts[level] + " shards | " +
+            "Upgrade | Level " + level + "\n" + _shop.Progress.ItemShards[id] + "/" + ItemCatalog.ShardCosts[level] + " " + ItemCatalog.Names[id] + " shards | " +
             _shop.CurrentCoins + "/" + ItemCatalog.GoldCosts[level] + " gold";
         ModalButton(price, () => Change(() => _shop.UpgradeItem(id))).interactable = _shop.CanUpgradeItem(id);
         ModalButton("Info", () => OpenItemInfo(id, Mathf.Max(0, level - 1) / 5));
@@ -200,7 +204,7 @@ public sealed class LoadoutPanel
                 var outline = row.gameObject.AddComponent<UnityEngine.UI.Outline>();
                 outline.effectColor = Color.yellow; outline.effectDistance = new Vector2(2, -2);
             }
-            string cost = level == 1 ? "Free" : ItemCatalog.ShardCosts[level - 1] + " shards + " + ItemCatalog.GoldCosts[level - 1] + " gold";
+            string cost = level == 1 ? "Free" : ItemCatalog.ShardCosts[level - 1] + " " + ItemCatalog.Names[id] + " shards + " + ItemCatalog.GoldCosts[level - 1] + " gold";
             CoopUIElements.Text(row, "Level " + level + " | " + cost + "\n" + ItemCatalog.UpgradeDescription(id, level), new Vector2(.02f, .02f), new Vector2(.98f, .98f), 22);
         }
         CoopUIElements.Button(_modal, page == 0 ? "Levels 6-10" : "Levels 1-5", new Vector2(.52f, .02f), new Vector2(.96f, .12f), () => OpenItemInfo(id, 1 - page));

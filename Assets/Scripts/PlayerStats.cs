@@ -30,8 +30,11 @@ public class PlayerStats : MonoBehaviour
     [NonSerialized] public float CloneFireRateFactor = 1;
     bool _cloneSnapshot, _cloneDamageLocked;
     float _cloneItemDamage, _cloneBannerBonus, _cloneMoneyHighBonus, _cloneFireMultiplier;
+    PlayerHealth _statusHealth;
+    CombatStatus Status => (_statusHealth != null ? _statusHealth : (_statusHealth = GetComponent<PlayerHealth>()))?.Status;
+    public float StatusAttackMultiplier => Status != null ? Status.AttackMultiplier : 1;
     public float ItemFireRateMultiplier => _cloneSnapshot ? _cloneFireMultiplier :
-        (1 + PermanentFireRate + (Items != null ? Items.FireRateBonus : 0) + ItemArea.BannerBonus(this)) * CloneFireRateFactor;
+        (1 + PermanentFireRate + (Items != null ? Items.FireRateBonus : 0) + ItemArea.BannerBonus(this)) * CloneFireRateFactor * (Items != null ? 1 + Items.AdrenalineBonus : 1) * StatusAttackMultiplier;
     public const float RebirthBonus = 1.5f;
 
     [Header("Card Rework")]
@@ -49,8 +52,8 @@ public class PlayerStats : MonoBehaviour
     public bool RebirthUsed;
     readonly HashSet<CardAscension> _ascensions = new HashSet<CardAscension>();
     public bool HasAscension(CardAscension kind) => !CardsSuppressed && _ascensions.Contains(kind);
-    // Rebirth is applied explicitly to core stats, never as a generic upgrade scaler.
-    public float RebirthStatMultiplier => 1f + Mathf.Max(0, RebirthStatBonus);
+    // Legacy serialized Rebirth bonus is inert; revival now grants a timed inferno.
+    public float RebirthStatMultiplier => 1f; // Retained API for historical verification/clone snapshots.
     public float SpeedMultiplier => Items != null && Items.SpeedLocked ? 0 : Mathf.Max(.05f, 1f + PermanentSpeed + RunSpeedBonus + (Items != null ? Items.SpeedBonus : 0) + (HasAscension(CardAscension.Untouchable) ? 4f : 0f)) * RebirthStatMultiplier;
     public static float ProjectileSpeedFactor(Vector2 position)
     {
@@ -94,7 +97,7 @@ public class PlayerStats : MonoBehaviour
 
     // Flat additions precede a single additive percentage bucket. Explicit ratios
     // (buckshot, crits, bounce falloff) are applied only once after that bucket.
-    // Rebirth then multiplies current feather damage only; standalone upgrade damage is unchanged.
+    // Adrenaline and Injured scale direct damage afterward; status DPS stays fixed.
     public float CalculateDamage(float flat, bool feather, float ratio = 1f, float localBonus = 0f)
     {
         if (CardsSuppressed) return 0;
@@ -102,7 +105,7 @@ public class PlayerStats : MonoBehaviour
         float baseDamage = flat + (feather ? 0 : NonFeatherFlatDamage) + (_cloneSnapshot ? _cloneItemDamage : Items != null ? Items.FlatDamage : 0);
         float percent = (Time.time < KeyDamageUntil ? 1 : 0) + PermanentDamage + (_cloneSnapshot ? _cloneBannerBonus : ItemArea.BannerBonus(this)) + GlobalDamageBonus + RunDamageBonus +
             GetCurrentMoneyHighMultiplier() - 1f + localBonus;
-        return Mathf.Max(0f, baseDamage * Mathf.Max(0f, 1f + percent) * ratio * (feather ? RebirthStatMultiplier : 1f));
+        return Mathf.Max(0f, baseDamage * Mathf.Max(0f, 1f + percent) * ratio * (Items != null ? 1 + Items.AdrenalineBonus : 1) * (Status != null ? Status.DamageMultiplier : 1));
     }
 
     public void CompleteWave()
@@ -289,7 +292,8 @@ public class PlayerStats : MonoBehaviour
 
         public int HealAmount;
         public float FreezeDuration;
-        public float PoisonDPS;
+        public float PoisonDPS; // Legacy serialized value; poison potency is universal.
+        public float PoisonDuration = 2;
         public float BonusKnockback;
         public float ExplosionRadius;
         public int BuckshotPellets;

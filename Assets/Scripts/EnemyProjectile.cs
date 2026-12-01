@@ -8,17 +8,19 @@ public class EnemyProjectile : MonoBehaviour
 
     private float _timer;
     bool _elite;
+    EnemyBase _attacker;
+    float _damageMultiplier = 1;
     float _slowDuration;
     Vector3 _baseScale;
     void Awake() { if (_baseScale == Vector3.zero) _baseScale = transform.localScale; }
-    public void Configure(bool elite, float slowDuration = 2)
+    public void Configure(bool elite, float slowDuration = 2, EnemyBase attacker = null)
     {
         if (_baseScale == Vector3.zero) _baseScale = transform.localScale;
-        _elite = elite;
+        _elite = elite; _attacker = attacker; _damageMultiplier = attacker != null ? attacker.AttackDamageMultiplier : 1;
         _slowDuration = slowDuration;
         transform.localScale = _baseScale * (elite ? 1.25f : 1);
     }
-    void OnDisable() { _elite = false; transform.localScale = _baseScale; }
+    void OnDisable() { _attacker = null; _damageMultiplier = 1; _elite = false; transform.localScale = _baseScale; }
 
     void OnEnable() => _timer = Lifetime;
 
@@ -42,7 +44,7 @@ public class EnemyProjectile : MonoBehaviour
             PlayerHealth playerHealth = collision.GetComponentInParent<PlayerHealth>();
             if (playerHealth != null)
             {
-                if (playerHealth.TryTakeDamage(Damage) && _elite) playerHealth.ApplySlow(_slowDuration);
+                if (playerHealth.TryTakeDamage(Damage * _damageMultiplier, false, _attacker) && _elite) playerHealth.ApplySlow(_slowDuration);
             }
             
             gameObject.SetActive(false);

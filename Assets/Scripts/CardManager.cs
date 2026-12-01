@@ -52,6 +52,7 @@ public class CardManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        AllCards.RemoveAll(c => c != null && c.ID == "mob_hypersonic");
     }
 
     // ============================================================
@@ -419,6 +420,9 @@ public class CardManager : MonoBehaviour
             case StatType.PoisonFeatherThreshold:
                 ApplySpecialFeather(card, PlayerStats.FeatherType.Poison, "threshold", amount);
                 break;
+            case StatType.PoisonFeatherDuration:
+                ApplySpecialFeather(card, PlayerStats.FeatherType.Poison, "poison duration", amount);
+                break;
             case StatType.PoisonFeatherDPS:
                 ApplySpecialFeather(card, PlayerStats.FeatherType.Poison, "dps", amount);
                 break;
@@ -681,8 +685,7 @@ public class CardManager : MonoBehaviour
                 }
                 break;
 
-            case StatType.MaxSpeedDamage:
-                if (ps != null) ps.HypersonicDamageFraction = amount;
+            case StatType.MaxSpeedDamage: // Retired serialized enum index.
                 break;
 
             case StatType.ShockwaveSize:
@@ -932,6 +935,9 @@ public class CardManager : MonoBehaviour
                 }
                 break;
             
+            case "poison duration":
+                instance.PoisonDuration = amount;
+                break;
             case "dps":
                 // SET-STYLE: literal damage-per-second.
                 if (isFirstWrite)

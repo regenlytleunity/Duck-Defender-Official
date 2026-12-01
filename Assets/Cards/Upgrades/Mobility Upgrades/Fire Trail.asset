@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: mob_fire_trail
   CardName: Fire Trail
-  Description: Moving leaves fire dealing {0} damage per second for {1} seconds.
+  Description: Moving leaves fire for {1} seconds. Enemies inside suffer On Fire
+    (10% maximum health per second).
   Icon: {fileID: 0}
   Rarity: 2
   PackCategory: 1
@@ -35,8 +36,8 @@ MonoBehaviour:
   MaxLevel: 6
   Ascension: 12
   AscendedName: Obsidian Trail
-  AscendedDescription: Moving leaves fire and ice dealing 10 damage per second and
-    slowing by 50%. Patches last 4 seconds.
+  AscendedDescription: Moving leaves fire for 10 seconds. Enemies inside suffer On
+    Fire and Slowed (50% slower movement).
   AscendedIcon: {fileID: 0}
   AscensionCost: 1000
   AscensionRetainsBase: 0

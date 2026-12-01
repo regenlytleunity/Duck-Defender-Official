@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: mun_frosty_feathers
   CardName: Frosty Feathers
-  Description: Every {0} attacks, fires a frosty feather that freezes enemies for
-    {1} seconds.
+  Description: Every {0} attacks, fires a feather that applies Frozen for {1} seconds.
   Icon: {fileID: 0}
   Rarity: 0
   PackCategory: 0
@@ -36,8 +35,8 @@ MonoBehaviour:
   MaxLevel: 6
   Ascension: 2
   AscendedName: Absolute Zero
-  AscendedDescription: Every 2 attacks, freezes enemies for 2.25 seconds. They remain
-    75% slower after thawing.
+  AscendedDescription: Every 2 attacks, applies Frozen for 2.25 seconds, followed
+    by Chilled for 5 seconds (35% slower movement and attacks).
   AscendedIcon: {fileID: 0}
   AscensionCost: 1000
   AscensionRetainsBase: 1

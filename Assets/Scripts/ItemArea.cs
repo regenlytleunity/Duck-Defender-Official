@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Short-lived world effects. Damage uses EnemyBase's existing registry/reward path.
-public class ItemArea : MonoBehaviour
+public class ItemArea : MonoBehaviour, ICombatStatusZone
 {
     static readonly List<ItemArea> _areas = new List<ItemArea>();
     readonly List<EnemyBase> _targets = new List<EnemyBase>();
@@ -11,7 +11,8 @@ public class ItemArea : MonoBehaviour
     float _expires, _radius, _tick;
     int _waveExpires;
     Vector2 _throwOrigin;
-    bool _radiation;
+    bool _radiation, _inferno;
+    Bounds _infernoBounds;
     int _level = 1;
     bool _mini, _bounced;
     Vector2 _velocity;
@@ -70,6 +71,28 @@ public class ItemArea : MonoBehaviour
             banner.sprite = ItemCatalog.Icon((int)kind); banner.sortingOrder = 15; banner.transform.localScale = Vector3.one * .15f;
         }
         return area;
+    }
+    public static ItemArea RebirthInferno(PlayerStats owner)
+    {
+        var camera = Camera.main;
+        if (camera == null || owner == null) return null;
+        var area = new GameObject("Rebirth inferno").AddComponent<ItemArea>();
+        area._kind = ItemKind.Flamethrower; area._owner = owner; area._inferno = true;
+        area._expires = Time.time + 10; area.transform.position = owner.transform.position;
+        Vector3 bottom = camera.ViewportToWorldPoint(new Vector3(0, 0, -camera.transform.position.z));
+        Vector3 top = camera.ViewportToWorldPoint(new Vector3(1, 1, -camera.transform.position.z));
+        area._infernoBounds = new Bounds((bottom + top) * .5f, new Vector3(top.x - bottom.x, top.y - bottom.y, 100));
+        area._visual = area.gameObject.AddComponent<SpriteRenderer>();
+        area.BuildMapFlames();
+        return area;
+    }
+    public bool ContainsStatusTarget(CombatStatus target)
+    {
+        if (!isActiveAndEnabled) return false;
+        if (_inferno) return Time.time < _expires && _infernoBounds.Contains(target.transform.position);
+        if (_kind == ItemKind.None && _radiation) return Time.time < _expires &&
+            ((Vector2)(target.transform.position - transform.position)).sqrMagnitude <= _radius * _radius;
+        return (_kind == ItemKind.Flamethrower || _radiation) && PlayerItems.CompletedWaves < _waveExpires;
     }
     public static void LobBomb(PlayerStats owner, Vector2 aim, int level = 1)
     {
@@ -198,28 +221,27 @@ public class ItemArea : MonoBehaviour
             foreach (var player in LocalCoopSession.Instance.Players) if (player.Alive) Influences(player.Stats);
         if (_kind == ItemKind.None && _radiation)
         {
-            while (_tick <= Mathf.Min(Time.time, _expires))
-            {
-                _tick += 1;
-                EnemyBase.CopyActiveEnemies(_targets);
-                foreach (var enemy in _targets)
-                    if (enemy != null && ((Vector2)(enemy.transform.position - transform.position)).sqrMagnitude <= _radius * _radius)
-                        enemy.TakeItemDamage(enemy.MaxHealth * .05f, _owner);
-            }
+            RefreshStatusZone(DebuffKind.Radiation);
+            if (Time.time >= _expires) Destroy(gameObject);
+            return;
+        }
+        if (_inferno)
+        {
+            RefreshStatusZone(DebuffKind.OnFire);
             if (Time.time >= _expires) Destroy(gameObject);
             return;
         }
         if (_kind == ItemKind.None || _kind == ItemKind.Shield || _kind == ItemKind.BattleBanner ? Time.time >= _expires : PlayerItems.CompletedWaves >= _waveExpires) { Destroy(gameObject); return; }
         if (_kind != ItemKind.Flamethrower && !_radiation) return;
-        _tick += Time.deltaTime;
-        if (_tick < .2f) return;
-        float seconds = _tick; _tick = 0;
+        RefreshStatusZone(_radiation ? DebuffKind.Radiation : DebuffKind.OnFire);
+    }
+    void RefreshStatusZone(DebuffKind kind)
+    {
+        if (Time.time < _tick) return;
+        _tick = Time.time + .1f;
         EnemyBase.CopyActiveEnemies(_targets);
-        foreach (var enemy in _targets) if (enemy != null && enemy.IsAlive)
-        {
-            if (_radiation) enemy.ApplyZoneSlow(.5f, .3f);
-            else enemy.TakeItemDamage(enemy.MaxHealth * .1f * seconds, _owner);
-        }
+        foreach (var enemy in _targets) if (enemy != null && enemy.IsAlive && enemy.Status != null)
+            enemy.Status.Expose(kind, this, _owner);
     }
     void Detonate()
     {
@@ -233,7 +255,7 @@ public class ItemArea : MonoBehaviour
         flash._expires = Time.time + .3f;
         if (!_mini && _level >= 7)
         {
-            flash._radiation = true; flash._tick = Time.time + 1;
+            flash._radiation = true; flash._tick = Time.time;
             flash._expires = Time.time + 3;
             flash._visual.color = new Color(.3f, .8f, .15f, .35f);
         }
@@ -258,6 +280,7 @@ public class ItemArea : MonoBehaviour
         float left = world != null ? world.Left - world.SpawnPadding : transform.position.x - 20;
         float right = world != null ? world.Right + world.SpawnPadding : transform.position.x + 20;
         float floor = world != null ? world.Floor : transform.position.y - 1;
+        if (_inferno) { left = _infernoBounds.min.x; right = _infernoBounds.max.x; }
         var hits = new RaycastHit2D[8];
         var filter = new ContactFilter2D { useLayerMask = true, layerMask = movement.GroundLayer, useTriggers = false };
         int count = Mathf.Clamp(Mathf.CeilToInt((right - left) / 2), 1, 128);

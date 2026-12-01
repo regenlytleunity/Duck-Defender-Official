@@ -31,48 +31,19 @@ public class PlayerHealth : MonoBehaviour
     private PlayerController _controller;
     private int _flatMaxHealth;
     private float _maxHealthBonus;
-    private float _rebirthHealthMultiplier = 1f;
     public bool IsDead => _isDead;
 
     public int CurrentHealth => _currentHealth;
-    public bool IsStunned => Time.time < _stunnedUntil;
-    public float MovementMultiplier => Time.time < _slowedUntil ? .5f : 1f;
-    public int PoisonStacks => Time.time < _poisonUntil ? _poisonStacks : 0;
-    float _stunnedUntil, _slowedUntil, _poisonUntil, _nextPoisonTick;
-    int _poisonStacks;
+    public CombatStatus Status { get; private set; }
+    public bool IsStunned => Status != null && Status.Stopped;
+    public float MovementMultiplier => Status != null ? Status.MovementMultiplier : 1;
+    public int PoisonStacks => Status != null && Status.Has(DebuffKind.Poison) ? 1 : 0;
     float _fractionalIncomingDamage;
-
-    public void ApplyStun(float seconds)
-    {
-        if (_isDead) return;
-        _stunnedUntil = Mathf.Max(_stunnedUntil, Time.time + seconds);
-    }
-
-    public void ApplySlow(float seconds)
-    {
-        if (!_isDead) _slowedUntil = Mathf.Max(_slowedUntil, Time.time + seconds);
-    }
-
-    public void ApplyLobberPoison()
-    {
-        if (_isDead) return;
-        if (Time.time >= _poisonUntil) { _poisonStacks = 0; _nextPoisonTick = Time.time + 1; }
-        _poisonStacks = Mathf.Min(5, _poisonStacks + 1);
-        _poisonUntil = Time.time + 5;
-    }
-
-    void Update()
-    {
-        if (_isDead || Time.timeScale == 0 || _poisonStacks == 0) return;
-        // Poison has its own clock: ordinary hit invulnerability must not erase its ticks.
-        while (_nextPoisonTick <= Time.time && _nextPoisonTick <= _poisonUntil + .001f)
-        {
-            TryTakeDamage(_poisonStacks * .2f, true);
-            _nextPoisonTick += 1;
-            if (_isDead) break;
-        }
-        if (Time.time >= _poisonUntil) _poisonStacks = 0;
-    }
+    void Awake() { Status = GetComponent<CombatStatus>() ?? gameObject.AddComponent<CombatStatus>(); }
+    public void ApplyStun(float seconds) => Status.Apply(DebuffKind.Stunned, 5);
+    public void ApplySlow(float seconds) => Status.Apply(DebuffKind.Slowed, seconds);
+    public void ApplyLobberPoison() => ApplyInjured(null);
+    public void ApplyInjured(EnemyBase attacker) => Status.Apply(DebuffKind.Injured, 5, null, attacker);
 
     void Start()
     {
@@ -126,15 +97,8 @@ public class PlayerHealth : MonoBehaviour
     {
         int previous = MaxHealth;
         int upgradedHealth = Mathf.Max(1, Mathf.RoundToInt(_flatMaxHealth * (1f + _maxHealthBonus)));
-        MaxHealth = Mathf.Max(1, Mathf.RoundToInt(upgradedHealth * _rebirthHealthMultiplier));
+        MaxHealth = Mathf.Max(1, upgradedHealth);
         Heal(Mathf.Max(0, MaxHealth - previous));
-    }
-
-    void ApplyRebirthHealthBoost()
-    {
-        if (_flatMaxHealth == 0) _flatMaxHealth = MaxHealth;
-        _rebirthHealthMultiplier = 1f + PlayerStats.RebirthBonus;
-        RecalculateMaxHealth();
     }
 
     public void TakeDamage(int damage)
@@ -142,7 +106,7 @@ public class PlayerHealth : MonoBehaviour
         TryTakeDamage(damage);
     }
 
-    public bool TryTakeDamage(float damage, bool poisonTick = false)
+    public bool TryTakeDamage(float damage, bool poisonTick = false, EnemyBase attacker = null)
     {
         if (damage <= 0 || Time.timeScale == 0) return false;
         if ((!poisonTick && _isInvulnerable) || _isDead || _currentHealth <= 0) return false;
@@ -151,12 +115,15 @@ public class PlayerHealth : MonoBehaviour
         if (_controller != null && _controller.IsInvulnerable) return false;
 
         // Incoming damage is enemy contact, ammunition, or lobber poison.
+        if (Status != null && Status.Has(DebuffKind.Marked) && !poisonTick) damage *= 2;
         _fractionalIncomingDamage += damage * GameDifficulty.DamageMultiplier * (1 - ItemArea.BannerReduction(OwnerStats));
         int wholeDamage = Mathf.FloorToInt(_fractionalIncomingDamage + .00001f);
         _fractionalIncomingDamage -= wholeDamage;
         _currentHealth -= wholeDamage;
         if (TutorialDirector.ProtectedRun) _currentHealth = Mathf.Max(1, _currentHealth);
-        if (OwnerStats != null && OwnerStats.HasAscension(CardAscension.Pincushion))
+        if (!poisonTick && ThornsDamage > 0 && attacker != null && attacker.IsAlive)
+            attacker.TakeFractionalDamage(OwnerStats != null ? OwnerStats.CalculateDamage(ThornsDamage, false) : ThornsDamage, OwnerStats);
+        if (!poisonTick && OwnerStats != null && OwnerStats.HasAscension(CardAscension.Pincushion))
             GetComponent<AscensionEffects>()?.ReleaseNeedles();
         UpdateUI();
 
@@ -177,7 +144,7 @@ public class PlayerHealth : MonoBehaviour
             if (TryTriggerSecondWind())
             {
                 // Saved! Don't die.
-                _poisonStacks = 0;
+                Status.Clear();
                 _fractionalIncomingDamage = 0;
                 return true;
             }
@@ -202,9 +169,7 @@ public class PlayerHealth : MonoBehaviour
         if (stats.HasAscension(CardAscension.Rebirth) && !stats.RebirthUsed)
         {
             stats.RebirthUsed = true;
-            stats.RebirthStatBonus += PlayerStats.RebirthBonus;
             stats.NotifySecondWindChanged();
-            ApplyRebirthHealthBoost();
             _currentHealth = MaxHealth;
             GetComponent<AscensionEffects>()?.Rebirth();
             StartCoroutine(InvulnerabilityRoutine(5));
@@ -241,15 +206,6 @@ public class PlayerHealth : MonoBehaviour
         return true;
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (ThornsDamage > 0 && collision.gameObject.CompareTag("Enemy"))
-        {
-            EnemyBase enemy = collision.gameObject.GetComponent<EnemyBase>();
-            if (enemy != null) enemy.TakeDamage(Mathf.RoundToInt(OwnerStats != null ? OwnerStats.CalculateDamage(ThornsDamage, false) : ThornsDamage), OwnerStats);
-        }
-    }
-
     void UpdateUI()
     {
         if (GetComponent<ItemClone>() != null) return;
@@ -263,6 +219,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (_isDead) return;
         _isDead = true;
+        Status.Clear();
         if (GetComponent<ItemClone>() != null) { Destroy(gameObject); return; }
         if (LocalCoopSession.Multiplayer && LocalCoopSession.Instance != null)
         {
@@ -307,7 +264,7 @@ public class PlayerHealth : MonoBehaviour
         if (!_isDead) return;
         StopAllCoroutines();
         _isDead = false; _isInvulnerable = false; _currentHealth = MaxHealth;
-        _stunnedUntil = _slowedUntil = _poisonUntil = 0; _poisonStacks = 0; _fractionalIncomingDamage = 0;
+        Status.Clear(); _fractionalIncomingDamage = 0;
         transform.position = position;
         var body = GetComponent<Rigidbody2D>(); body.simulated = true; body.linearVelocity = Vector2.zero;
         GetComponent<PlayerController>().ResetAfterRespawn(); GetComponent<PlayerController>().enabled = true;

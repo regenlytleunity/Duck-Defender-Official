@@ -92,6 +92,7 @@ public class PlayerLoadout
     {
         if (Items == null) Items = new int[ItemCatalog.SlotCount]; else if (Items.Length != ItemCatalog.SlotCount) System.Array.Resize(ref Items, ItemCatalog.SlotCount);
         if (Cards == null) Cards = new string[5]; else if (Cards.Length != 5) System.Array.Resize(ref Cards, 5);
+        for (int i = 0; i < Cards.Length; i++) if (Cards[i] == "mob_hypersonic") Cards[i] = null;
         for (int i = 0; i < Items.Length; i++) if (Items[i] != 0 && !ItemCatalog.Valid(Items[i])) Items[i] = 0;
     }
 }

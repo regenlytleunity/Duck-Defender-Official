@@ -26,6 +26,7 @@ public partial class ShopManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        AllCards?.RemoveAll(c => c != null && c.ID == "mob_hypersonic");
         LoadEconomy();
     }
 

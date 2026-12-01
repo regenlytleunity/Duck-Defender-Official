@@ -1,0 +1,1905 @@
+fileFormatVersion: 2
+guid: 785e1dd1e729ae84ab44d952bba349fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1577895998582099158
+    second: CombatIcons_0
+  - first:
+      213: 3355278886065106991
+    second: CombatIcons_1
+  - first:
+      213: -8417513369469422321
+    second: CombatIcons_2
+  - first:
+      213: 5346514489897141899
+    second: CombatIcons_3
+  - first:
+      213: 3511822473757671765
+    second: CombatIcons_4
+  - first:
+      213: -5403902588975438469
+    second: CombatIcons_5
+  - first:
+      213: -2823065177734354939
+    second: CombatIcons_6
+  - first:
+      213: 973989011420915633
+    second: CombatIcons_7
+  - first:
+      213: -3224283016502608433
+    second: CombatIcons_8
+  - first:
+      213: -1754314813966528121
+    second: CombatIcons_9
+  - first:
+      213: 2853481680870887859
+    second: CombatIcons_10
+  - first:
+      213: 4966551006696385016
+    second: CombatIcons_11
+  - first:
+      213: 8369877189870241879
+    second: CombatIcons_12
+  - first:
+      213: -100354962735894464
+    second: CombatIcons_13
+  - first:
+      213: -7732915977517049519
+    second: CombatIcons_14
+  - first:
+      213: -3948784101488385038
+    second: CombatIcons_15
+  - first:
+      213: -4978700249003772273
+    second: CombatIcons_16
+  - first:
+      213: 852947257771318826
+    second: CombatIcons_17
+  - first:
+      213: -3986275288818324194
+    second: CombatIcons_18
+  - first:
+      213: 2371218830552033685
+    second: CombatIcons_19
+  - first:
+      213: -2589642948866636794
+    second: CombatIcons_20
+  - first:
+      213: 4442517425695088991
+    second: CombatIcons_21
+  - first:
+      213: 1147638568843207309
+    second: CombatIcons_22
+  - first:
+      213: 5544661291528105143
+    second: CombatIcons_23
+  - first:
+      213: -3078130662581815570
+    second: CombatIcons_24
+  - first:
+      213: 2325896895644529792
+    second: CombatIcons_25
+  - first:
+      213: 8303947753157721718
+    second: CombatIcons_26
+  - first:
+      213: -1260298506578736443
+    second: CombatIcons_27
+  - first:
+      213: -1015557063767395665
+    second: CombatIcons_28
+  - first:
+      213: -3455170369361176908
+    second: CombatIcons_29
+  - first:
+      213: -9134995634382963952
+    second: CombatIcons_30
+  - first:
+      213: 2107787346227645253
+    second: CombatIcons_31
+  - first:
+      213: 6050524814086997483
+    second: CombatIcons_32
+  - first:
+      213: 6108086771687768571
+    second: CombatIcons_33
+  - first:
+      213: -8460409861129813103
+    second: CombatIcons_34
+  - first:
+      213: 2207643853788609563
+    second: CombatIcons_35
+  - first:
+      213: 3092681558044314558
+    second: CombatIcons_36
+  - first:
+      213: -3818048223268740667
+    second: CombatIcons_37
+  - first:
+      213: -1099010753416960055
+    second: CombatIcons_38
+  - first:
+      213: -5210300249343134606
+    second: CombatIcons_39
+  - first:
+      213: -6744586714761335778
+    second: CombatIcons_40
+  - first:
+      213: -7029859633063759475
+    second: CombatIcons_41
+  - first:
+      213: -1871541142159725308
+    second: CombatIcons_42
+  - first:
+      213: 920277286939621813
+    second: CombatIcons_43
+  - first:
+      213: -2259000396390868382
+    second: CombatIcons_44
+  - first:
+      213: 5475558543582908927
+    second: CombatIcons_45
+  - first:
+      213: 7003114327649668820
+    second: CombatIcons_46
+  - first:
+      213: 3546073578457066191
+    second: CombatIcons_47
+  - first:
+      213: -4429767124277364682
+    second: CombatIcons_48
+  - first:
+      213: 1248380212125882153
+    second: CombatIcons_49
+  - first:
+      213: 8241297107391573386
+    second: CombatIcons_50
+  - first:
+      213: -5313474922852275181
+    second: CombatIcons_51
+  - first:
+      213: 7475513695345939459
+    second: CombatIcons_52
+  - first:
+      213: 20201339271929235
+    second: CombatIcons_53
+  - first:
+      213: 4757546160075405572
+    second: CombatIcons_54
+  - first:
+      213: 6482128207046718586
+    second: CombatIcons_55
+  - first:
+      213: 5392320793465386178
+    second: CombatIcons_56
+  - first:
+      213: -7714701087663225578
+    second: CombatIcons_57
+  - first:
+      213: 8762863740281622822
+    second: CombatIcons_58
+  - first:
+      213: 6877511725734745606
+    second: CombatIcons_59
+  - first:
+      213: 6928111157969637128
+    second: CombatIcons_60
+  - first:
+      213: 102128689053168818
+    second: CombatIcons_61
+  - first:
+      213: 6723133245881639961
+    second: CombatIcons_62
+  - first:
+      213: 4397941739428606360
+    second: CombatIcons_63
+  - first:
+      213: -568613827995919176
+    second: CombatIcons_64
+  - first:
+      213: -1867130908093919788
+    second: CombatIcons_65
+  - first:
+      213: -8496005956252116167
+    second: CombatIcons_66
+  - first:
+      213: -7560631249844050427
+    second: CombatIcons_67
+  - first:
+      213: 2703747448113363893
+    second: CombatIcons_68
+  - first:
+      213: -6693654107679708612
+    second: CombatIcons_69
+  - first:
+      213: 5797487602526550758
+    second: CombatIcons_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CombatIcons_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 1047
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc0ff7fc00d5e510800000000000000
+      internalID: 1577895998582099158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_1
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 1055
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20774eae58509e20800000000000000
+      internalID: 3355278886065106991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_2
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 1018
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f057ca8303cfe2b80800000000000000
+      internalID: -8417513369469422321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_3
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1052
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b864cccf992a23a40800000000000000
+      internalID: 5346514489897141899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_4
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 995
+        width: 52
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5514f86feef7cb030800000000000000
+      internalID: 3511822473757671765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_5
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 704
+        width: 285
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b752e47f93b7105b0800000000000000
+      internalID: -5403902588975438469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 932
+        width: 146
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5086e579d2572d8d0800000000000000
+      internalID: -2823065177734354939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_7
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1038
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7a0e078dd448d00800000000000000
+      internalID: 973989011420915633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_8
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 1024
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd7902fdab0143d0800000000000000
+      internalID: -3224283016502608433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_9
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1006
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781d151b8fb67a7e0800000000000000
+      internalID: -1754314813966528121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_10
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 574
+        width: 425
+        height: 474
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1d469687a999720800000000000000
+      internalID: 2853481680870887859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 1008
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f92ff0a3dbbce440800000000000000
+      internalID: 4966551006696385016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_12
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1021
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7584cdb65f6c72470800000000000000
+      internalID: 8369877189870241879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_13
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 963
+        width: 69
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040fdae61b77b9ef0800000000000000
+      internalID: -100354962735894464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_14
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 994
+        width: 24
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1595722a3e92fa490800000000000000
+      internalID: -7732915977517049519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_15
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 728
+        width: 245
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3231008c91339c0800000000000000
+      internalID: -3948784101488385038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_16
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 1022
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f863bf6708a18eab0800000000000000
+      internalID: -4978700249003772273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 647
+        width: 331
+        height: 367
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e5a97030746db00800000000000000
+      internalID: 852947257771318826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_18
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1010
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1de019beb7eda8c0800000000000000
+      internalID: -3986275288818324194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_19
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 969
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59965cf86f248e020800000000000000
+      internalID: 2371218830552033685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_20
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 933
+        width: 99
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60485b1657dbf0cd0800000000000000
+      internalID: -2589642948866636794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_21
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 803
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51e90baf0ef6ad30800000000000000
+      internalID: 4442517425695088991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_22
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 811
+        width: 6
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82ef6aa23b3def00800000000000000
+      internalID: 1147638568843207309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_23
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 740
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc2469511892fc40800000000000000
+      internalID: 5544661291528105143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_24
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 734
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6b29498784845d0800000000000000
+      internalID: -3078130662581815570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_25
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 752
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084731947ee374020800000000000000
+      internalID: 2325896895644529792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_26
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 761
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e7e5c3c7c8d3370800000000000000
+      internalID: 8303947753157721718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_27
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 714
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca4b648f25828ee0800000000000000
+      internalID: -1260298506578736443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_28
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 726
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2710d2b3408e1f0800000000000000
+      internalID: -1015557063767395665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_29
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 736
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b695c7fad4cc00d0800000000000000
+      internalID: -3455170369361176908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_30
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 728
+        width: 31
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01bfbdbaed9f93180800000000000000
+      internalID: -9134995634382963952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_31
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 720
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b46f18c6d504d10800000000000000
+      internalID: 2107787346227645253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_32
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 704
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be58758e248c7f350800000000000000
+      internalID: 6050524814086997483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_33
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 682
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf146bb8e8844c450800000000000000
+      internalID: 6108086771687768571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_34
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 661
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19345257e06969a80800000000000000
+      internalID: -8460409861129813103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_35
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 665
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1cf4af636023ae10800000000000000
+      internalID: 2207643853788609563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_36
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 654
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb02a6cd796bea20800000000000000
+      internalID: 3092681558044314558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_37
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 263
+        width: 337
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c161ccae51930bc0800000000000000
+      internalID: -3818048223268740667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_38
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 274
+        width: 313
+        height: 415
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c76f36ea878fb0f0800000000000000
+      internalID: -1099010753416960055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_39
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 647
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274f5c0578b41b7b0800000000000000
+      internalID: -5210300249343134606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_40
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 584
+        width: 76
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ce4d50e1a6662a0800000000000000
+      internalID: -6744586714761335778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_41
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 381
+        width: 276
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d817066d8ebe07e90800000000000000
+      internalID: -7029859633063759475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_42
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 634
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d6a0f3f33f606e0800000000000000
+      internalID: -1871541142159725308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_43
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 629
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b975ee015b75cc00800000000000000
+      internalID: 920277286939621813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_44
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 633
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ad7a1bb1b66a0e0800000000000000
+      internalID: -2259000396390868382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_45
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 633
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff15d111c771dfb40800000000000000
+      internalID: 5475558543582908927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_46
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 629
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dec10d706f003160800000000000000
+      internalID: 7003114327649668820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_47
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 622
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcae457b12f263130800000000000000
+      internalID: 3546073578457066191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_48
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 600
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6387eb7354e4682c0800000000000000
+      internalID: -4429767124277364682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_49
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 362
+        width: 341
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927d3605033235110800000000000000
+      internalID: 1248380212125882153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_50
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 607
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d678e0e08fe5270800000000000000
+      internalID: 8241297107391573386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_51
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 616
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ca17ca5beb246b0800000000000000
+      internalID: -5313474922852275181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_52
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 583
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30499a4591c5eb760800000000000000
+      internalID: 7475513695345939459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_53
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 617
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d5a43d205c74000800000000000000
+      internalID: 20201339271929235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_54
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 589
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40971d9a603360240800000000000000
+      internalID: 4757546160075405572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_55
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 582
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a743f81b24525f950800000000000000
+      internalID: 6482128207046718586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_56
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 569
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4f471213f55da40800000000000000
+      internalID: 5392320793465386178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_57
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 447
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61583892c30efe490800000000000000
+      internalID: -7714701087663225578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_58
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 438
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62113a6e422fb9970800000000000000
+      internalID: 8762863740281622822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_59
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 420
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606d007d974d17f50800000000000000
+      internalID: 6877511725734745606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_60
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 347
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f43373468952060800000000000000
+      internalID: 6928111157969637128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_61
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 325
+        width: 38
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4f3686085da6100800000000000000
+      internalID: 102128689053168818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_62
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 0
+        width: 326
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914e462011e5d4d50800000000000000
+      internalID: 6723133245881639961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_63
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 41
+        width: 299
+        height: 278
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8917181f5b0a80d30800000000000000
+      internalID: 4397941739428606360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_64
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 335
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc9def6cb0eb18f0800000000000000
+      internalID: -568613827995919176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_65
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 297
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddc8e1e45e9616e0800000000000000
+      internalID: -1867130908093919788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_66
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 307
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b5df7b89f181a80800000000000000
+      internalID: -8496005956252116167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_67
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 290
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506e35bafed331790800000000000000
+      internalID: -7560631249844050427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_68
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 161
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb7a2f9af3a58520800000000000000
+      internalID: 2703747448113363893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_69
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 31
+        width: 299
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3aaa66bd0d5b13a0800000000000000
+      internalID: -6693654107679708612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CombatIcons_70
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 42
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea73521240d47050800000000000000
+      internalID: 5797487602526550758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

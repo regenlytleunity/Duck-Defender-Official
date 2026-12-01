@@ -6,7 +6,7 @@ using System.Linq;
 // Explicit authoring action: never runs automatically on import or on launch.
 public static class CardReworkSetup
 {
-    public const string RebirthDescription = "Once per run, lethal damage restores full health, defeats on-screen enemies, and multiplies current fire rate, feather size, max health, normal feather count, movement speed, acceleration, jump height, and feather damage by 2.5. Other upgrade stats are unchanged.";
+    public const string RebirthDescription = "Once per run, lethal damage restores full health and ignites the screen for 10 seconds. Enemies in the inferno burn for 10% maximum health per second. Grants 5 seconds of invulnerability.";
 
     [MenuItem("Duck Defender/Card Rework/Update Rebirth Description")]
     public static void UpdateRebirthDescription()
@@ -36,7 +36,7 @@ public static class CardReworkSetup
         var marksman = cards[ids[1]].Modifiers[marksmanIndex];
         marksman.BaseAmount = 6; marksman.AmountPerShopLevel = -1;
         cards[ids[1]].Modifiers[marksmanIndex] = marksman;
-        cards[ids[1]].AscendedDescription = "A turret fires at 6 enemies every second, marking targets. Feather hits on marked enemies always critically hit.";
+        cards[ids[1]].AscendedDescription = "A turret fires at 6 enemies every second, marking targets. Direct attacks on Marked enemies critically hit for double damage.";
         cards[ids[2]].AscendedDescription = "Immediately and every 20 seconds, drops two walls with 5 health that settle on the ground. Destroyed walls release a knockback shockwave.";
         cards[ids[3]].AscensionRetainsBase = true;
         cards[ids[3]].AscendedDescription = "Fires two parallel feathers, with the duplicate dealing 25% less damage, plus a third feather falling at the cursor for 50% feather damage.";
@@ -101,15 +101,15 @@ public static class CardReworkSetup
             .ToDictionary(c => c.ID);
         Set("mun_accelerator", "Accelerator", "Increases feather projectile speed by {0}.", M(StatType.ProjectileSpeed, 4, 2));
         Set("mun_faster_firing", "Faster Firing", "Reduces attack cooldown by {0}%.", M(StatType.FireRate, .20f, .10f, true));
-        Set("mun_frosty_feathers", "Frosty Feathers", "Every {0} attacks, fires a frosty feather that freezes enemies for {1} seconds.", M(StatType.FrostyFeatherThreshold, 7, -1), M(StatType.FrostyFreezeDuration, 1, .25f));
+        Set("mun_frosty_feathers", "Frosty Feathers", "Every {0} attacks, fires a frosty feather that applies Frozen for {1} seconds.", M(StatType.FrostyFeatherThreshold, 7, -1), M(StatType.FrostyFreezeDuration, 1, .25f));
         Set("mun_razor_sharp", "Razor Sharp Feathers", "Increases feather damage by {0} and all damage by {1}%.", M(StatType.Damage, 1, 1), M(StatType.DamageMultiplier, .05f, .05f, true));
         Set("mun_sharp_eye", "Sharp Eye", "Feathers have a {0}% chance to critically hit for double damage.", M(StatType.CritChance, .25f, .1f, true));
         Set("mun_buckshot", "Buckshot", "Every {0} attacks, fires 4 short-range feathers dealing {1}% feather damage each.", M(StatType.BuckshotThreshold, 8, -1), M(StatType.BuckshotDamageFraction, .4f, .1f, true), M(StatType.BuckshotPelletCount, 4));
-        Set("mun_healing_feathers", "Healing Feathers", "Every {0} attacks, fires a feather dealing 50% feather damage and healing 1 health on hit.", M(StatType.HealingFeatherThreshold, 10, -1), M(StatType.HealingFeatherAmount, 1));
+        Set("mun_healing_feathers", "Healing Feathers", "Every {0} attacks, fires a feather dealing 50% feather damage and healing 1 health on hit.", M(StatType.HealingFeatherThreshold, 15, -1), M(StatType.HealingFeatherAmount, 1));
         Set("mun_metal_feathers", "Metal Feathers", "Every {0} attacks, fires a heavy feather dealing {1}% feather damage and knocking enemies back.", M(StatType.MetalFeatherThreshold, 7, -1), M(StatType.MetalDamageFraction, 1.5f, .5f, true), M(StatType.MetalFeatherKnockback, 2));
         Set("mun_electric_feathers", "Electric Feathers", "Every {0} attacks, fires an electric feather chaining to {1} additional enemies. Damage halves each jump.", M(StatType.ElectricFeatherThreshold, 10, -1), M(StatType.ElectricFeatherChainCount, 1, 1));
         Set("mun_pierce", "Pierce", "Feathers pierce {0} additional enemies.", M(StatType.PierceCount, 1, 1));
-        Set("mun_poison_feathers", "Poison Feathers", "Every {0} attacks, fires a feather poisoning enemies for {1} damage per second for 3 seconds.", M(StatType.PoisonFeatherThreshold, 7, -1), M(StatType.PoisonFeatherDPS, 1, .5f));
+        Set("mun_poison_feathers", "Poison Feathers", "Every {0} attacks, fires a feather applying Poison for {1} seconds (5 damage per second).", M(StatType.PoisonFeatherThreshold, 7, -1), M(StatType.PoisonFeatherDuration, 2, 2));
         Set("mun_explosive_feathers", "Explosive Feathers", "Every {0} attacks, fires a feather that explodes in a radius of {1}.", M(StatType.ExplosiveFeatherThreshold, 10, -1), M(StatType.ExplosiveFeatherRadius, 1, 1));
         Set("mun_minigun", "Minigun", "Adds a minigun starting at double fire rate and slowing as it heats over {0} seconds. Full recovery takes {1} seconds.", M(StatType.MiniGunOverheatThreshold, 3, 1), M(StatType.MiniGunRecoveryRate, 5, -.5f));
         Set("mun_ricochet", "Ricochet", "Feathers bounce {0} times, losing {1}% damage and gaining 50% speed each bounce.", M(StatType.RicochetCount, 1, 1), M(StatType.RicochetDamageLoss, .5f, -.03f, true));
@@ -120,8 +120,7 @@ public static class CardReworkSetup
         Set("mob_swiftness", "Swiftness", "Increases movement speed by {0} and acceleration by {1}.", M(StatType.MoveSpeed, 2, 2), M(StatType.Acceleration, 1, 1));
         Set("mob_dash", "Dash", "Dash up to {0} units in your movement direction, stopping at terrain. Cooldown: {1} seconds.", M(StatType.DashDistance, 3, 1), M(StatType.DashCooldown, 7, -1), M(StatType.DashCount, 1));
         Set("mob_double_jump", "Double Jump", "Grants {0} additional jumps.", M(StatType.JumpCount, 1, 1));
-        Set("mob_hypersonic", "Hypersonic", "Colliding with enemies at maximum speed deals {0}% feather damage.", M(StatType.MaxSpeedDamage, .5f, .1f, true));
-        Set("mob_fire_trail", "Fire Trail", "Moving leaves fire dealing {0} damage per second for {1} seconds.", M(StatType.FireTrailDamage, 1, 1), M(StatType.FireTrailDuration, 1, .5f));
+        Set("mob_fire_trail", "Fire Trail", "Moving leaves fire for {1} seconds. Enemies inside suffer On Fire (10% maximum health per second).", M(StatType.FireTrailDamage, 1, 1), M(StatType.FireTrailDuration, 1, .5f));
         Set("mob_shockwave", "Shockwave", "Landing after a jump releases a shockwave of radius {0}, dealing {1} damage.", M(StatType.ShockwaveSize, 3, 1), M(StatType.ShockwaveDamage, 5, 2));
 
         Set("sur_exp_booster", "EXP Booster", "Earn {0}% more EXP.", M(StatType.XPMultiplier, .2f, .2f, true));
@@ -129,7 +128,7 @@ public static class CardReworkSetup
         Set("sur_interest", "Interest", "Earn {0} additional coins per wave.", M(StatType.CoinsPerWave, 20, 15));
         Set("sur_recovery", "Recovery", "Heal {0} health after each wave.", M(StatType.RegenPerWave, 1, 1));
         Set("sur_syphon", "Syphon", "Enemies drop {0}% more coins.", M(StatType.CoinDropMultiplier, .5f, .2f, true));
-        Set("sur_thorns", "Thorns", "Colliding with an enemy deals {0} damage.", M(StatType.ThornsDamage, 1, 1));
+        Set("sur_thorns", "Thorns", "When an enemy damages you, retaliate against that attacker for {0} damage.", M(StatType.ThornsDamage, 2, 2));
         Set("sur_coins_per_second", "COINS!", "Earn {0} additional coins per second.", M(StatType.CoinsPerSecond, 2, .75f));
         Set("sur_coin_magnet", "Coin Magnet", "Increases coin pickup radius by {0}.", M(StatType.PickupRadius, 5, 2));
         Set("sur_coin_meteor", "Coin Meteor", "Every {0} coins collected, a meteor targets the nearest enemy, deals {1} damage and drops 3 coins.", M(StatType.MeteorThreshold, 50, -3), M(StatType.MeteorDamage, 10, 5));
@@ -156,8 +155,8 @@ public static class CardReworkSetup
         Set("bas_mobility", "Mobility Upgrade", "Increases movement speed and jump force by {0}.", M(StatType.MoveSpeed, 1), M(StatType.JumpForce, 1));
 
         Asc("mun_accelerator", CardAscension.QuantumLeap, "Quantum Leap", "Feathers cross their trajectory instantly, preserving hit and penetration effects.");
-        Asc("mun_frosty_feathers", CardAscension.AbsoluteZero, "Absolute Zero", "Every 2 attacks, freezes enemies for 2.25 seconds. They remain 75% slower after thawing.", true);
-        Asc("mun_healing_feathers", CardAscension.Vampire, "Vampire", "Defeated enemies drop a healing orb restoring 10% of maximum health.");
+        Asc("mun_frosty_feathers", CardAscension.AbsoluteZero, "Absolute Zero", "Every 2 attacks, applies Frozen for 2.25 seconds, followed by Chilled for 5 seconds (35% slower movement and attacks).", true);
+        Asc("mun_healing_feathers", CardAscension.Vampire, "Vampire", "Every 10 attacks, fires a healing feather that heals 1 health and applies Bleeding until death (5% maximum health per second).", true);
         Asc("mun_metal_feathers", CardAscension.Tungsten, "100% Tungsten", "Every 2 attacks, fires a heavy cube for 400% feather damage. It bounces 3 times and then lingers for 1 second.", true);
         Asc("mun_electric_feathers", CardAscension.Supercharged, "Supercharged", "Every 5 attacks, fires a feather calling lightning for 100% of the struck enemy's maximum health.", true);
         Asc("mun_poison_feathers", CardAscension.DeadlyToxin, "Deadly Toxin", "Every 2 attacks, poisons enemies for 5 damage per second for 3 seconds. Each second, poison has a 10% chance to spread to the nearest enemy.", true);
@@ -174,7 +173,7 @@ public static class CardReworkSetup
         Asc("sur_powerful_profit", CardAscension.IllegalOperations, "Illegal Operations", "Each collected coin permanently adds 0.01% damage for the remainder of this run.");
         Asc("sur_second_wind", CardAscension.Rebirth, "Rebirth", RebirthDescription);
         Asc("sur_triple_or_nothing", CardAscension.DoubleDown, "Double Down", "Every 20 coins, attacks fire 6 feathers with random damage, speed, homing, piercing, angle and bounces for 2.5 seconds.", true);
-        Asc("gad_marksman_turret", CardAscension.Marksman, "Marksman", "A turret fires at 6 enemies every second, marking targets. Feather hits on marked enemies always critically hit.", true);
+        Asc("gad_marksman_turret", CardAscension.Marksman, "Marksman", "A turret fires at 6 enemies every second, marking targets. Direct attacks on Marked enemies critically hit for double damage.", true);
         Asc("gad_medic_turret", CardAscension.Savior, "Savior", "Every 7 seconds, places a healing aura lasting 5 seconds and restoring 2 health per second while inside.");
         Asc("gad_protector_turret", CardAscension.Defender, "Defender", "Immediately and every 20 seconds, drops two walls with 5 health that settle on the ground. Destroyed walls release a knockback shockwave.");
         Asc("gad_damage_aura", CardAscension.CursorAura, "Cursor Aura", "A radius-8 aura follows the cursor or touch aim, dealing 5 damage per second.");

@@ -44,7 +44,7 @@ public class ShopUpdateUI : MonoBehaviour
             if (price != null) CoopUIElements.Stretch(price, new Vector2(.05f, .01f), new Vector2(.95f, .12f));
         }
         _items = CoopUIElements.Panel(menu.ShopPanel.transform, "Item shop", new Vector2(.21f, .02f), new Vector2(.79f, .70f), Color.clear);
-        _upgrades = CoopUIElements.Panel(menu.ShopPanel.transform, "Permanent upgrades", new Vector2(.215f, .03f), new Vector2(.96f, .65f), Color.clear);
+        _upgrades = CoopUIElements.Panel(menu.ShopPanel.transform, "Permanent upgrades", new Vector2(.05f, .03f), new Vector2(.95f, .65f), Color.clear);
         _items.GetComponent<UnityEngine.UI.Image>().raycastTarget = _upgrades.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
         var rework = gameObject.GetComponent<ItemReworkMenuUI>() ?? gameObject.AddComponent<ItemReworkMenuUI>();
         rework.Initialize(menu, _items);

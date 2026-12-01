@@ -9,17 +9,19 @@ public abstract class EnemyBase : MonoBehaviour
 {
     public static readonly System.Collections.Generic.List<EnemyBase> ActiveEnemies = new System.Collections.Generic.List<EnemyBase>();
     protected PlayerStats DamageOwner;
-    PlayerStats _poisonOwner, _toxinOwner;
     float _nextRetarget;
-    public bool IsMarked { get; set; }
+    public CombatStatus Status { get; private set; }
+    public bool IsMarked { get => Status != null && Status.Has(DebuffKind.Marked); set { if (value) Status?.Apply(DebuffKind.Marked, 1); else Status?.Remove(DebuffKind.Marked); } }
     public float HealthRemaining => CurrentHealth;
-    float _permanentSlow;
-    float _zoneSlow;
-    float _zoneSlowUntil;
     float _fractionalDamage;
-    bool _absoluteZero;
+    protected float CombatTime { get; private set; }
+    protected float AttackDeltaTime => Time.fixedDeltaTime * (Status != null ? Status.AttackMultiplier : 1);
+    public float AttackDamageMultiplier => Status != null ? Status.DamageMultiplier : 1;
+    float _launchUntil;
+    bool _motionStopped;
+    RigidbodyConstraints2D _movingConstraints;
     void OnEnable() { if (!ActiveEnemies.Contains(this)) ActiveEnemies.Add(this); }
-    protected virtual void OnDisable() { ActiveEnemies.Remove(this); }
+    protected virtual void OnDisable() { ActiveEnemies.Remove(this); SetMotionStopped(false); }
 
     // Damage/death callbacks can disable enemies and mutate the registry synchronously.
     // Callers that deal area damage keep their own reusable snapshot, without per-tick allocations.
@@ -58,23 +60,34 @@ public abstract class EnemyBase : MonoBehaviour
     {
         bool previous = _itemDamage;
         _itemDamage = true;
-        try { if (instantDefeat) Defeat(owner); else { DamageOwner = owner; ReceiveDamage(Mathf.Max(0, damage)); } }
+        try { if (instantDefeat) Defeat(owner); else { DamageOwner = owner; ReceiveDamage(Mathf.Max(0, damage) * (IsMarked ? 2 : 1)); } }
         finally { _itemDamage = previous; }
     }
 
     public void ApplyItemStun(float seconds)
     {
-        bool previous = _itemDamage;
-        _itemDamage = true;
-        try { ApplyFreeze(seconds); }
-        finally { _itemDamage = previous; }
+        Status?.Apply(DebuffKind.Stunned, 5);
     }
 
     public void ApplyZoneSlow(float fraction, float seconds = .3f)
     {
-        if (Time.time >= _zoneSlowUntil) _zoneSlow = 0;
-        _zoneSlow = Mathf.Max(_zoneSlow, Mathf.Clamp01(fraction));
-        _zoneSlowUntil = Time.time + seconds;
+        Status?.Apply(DebuffKind.Slowed, seconds);
+    }
+
+    public void TakeStatusDamage(float damage, PlayerStats owner)
+    {
+        if (!CanTakeDamage) return;
+        DamageOwner = owner;
+        ReceiveDamage(damage);
+    }
+
+    public void LaunchAndStun()
+    {
+        if (!CanTakeDamage) return;
+        Status?.Apply(DebuffKind.Stunned, 5);
+        _launchUntil = Time.time + .4f;
+        if (!Status.Has(DebuffKind.Frozen)) SetMotionStopped(false);
+        if (Rb != null) Rb.linearVelocity = Vector2.up * 7;
     }
 
     public void Defeat(PlayerStats owner = null) { if (CanTakeDamage) { DamageOwner = owner; RecordDamage(CurrentHealth); Die(); } }
@@ -168,23 +181,9 @@ public abstract class EnemyBase : MonoBehaviour
     protected EnemyHealthBar HealthBarInstance;
 
     protected bool IsKnockedBack = false;
-    public bool IsFrozen { get; private set; } = false;
-    private Coroutine _freezeRoutine;
-
-    private bool _isPoisoned = false;
-    private int _slowStacks = 0;
+    public bool IsFrozen => Status != null && Status.Stopped;
     private float _originalSpeed;
-
-    // Transform-driven fliers must use the same slow rules as Rigidbody movers.
-    protected float MovementSpeedFactor
-    {
-        get
-        {
-            float factor = _originalSpeed > 0 ? CurrentSpeed / _originalSpeed : 1f;
-            if (Time.time < _zoneSlowUntil) factor *= 1f - _zoneSlow;
-            return factor * PlayerStats.ProjectileSpeedFactor(transform.position);
-        }
-    }
+    protected float MovementSpeedFactor => (Status != null ? Status.MovementMultiplier : 1) * PlayerStats.ProjectileSpeedFactor(transform.position);
 
     public virtual void Initialize(float waveDifficulty)
     {
@@ -194,6 +193,13 @@ public abstract class EnemyBase : MonoBehaviour
         CurrentHealth = MaxHealth;
         _isDead = false;
         _fractionalDamage = 0;
+        IsKnockedBack = false;
+        _toxinRoutine = null; _toxinUntil = 0;
+        Status = GetComponent<CombatStatus>() ?? gameObject.AddComponent<CombatStatus>();
+        Status.Clear();
+        SetMotionStopped(false);
+        _launchUntil = 0;
+        CombatTime = Time.time;
 
         // Starting HP stays whole after the team's missing-health effect.
         float missingPct = Mathf.Clamp(LocalCoopSession.TeamSabotage(), 0f, .95f);
@@ -252,6 +258,8 @@ public abstract class EnemyBase : MonoBehaviour
     protected virtual void Update()
     {
         if (!IsAlive) return;
+        CombatTime += Time.deltaTime * (Status != null ? Status.AttackMultiplier : 1);
+        UpdateColor();
         if (Time.time >= _nextRetarget || TargetHealth == null || TargetHealth.IsDead)
         {
             _nextRetarget = Time.time + .2f;
@@ -289,7 +297,9 @@ public abstract class EnemyBase : MonoBehaviour
     void FixedUpdate()
     {
         if (_tutorialFrozen) return;
-        if (_isDead || IsKnockedBack) return;
+        if (_isDead) return;
+        SetMotionStopped(IsFrozen && (Status.Has(DebuffKind.Frozen) || Time.time >= _launchUntil));
+        if (IsKnockedBack && !IsFrozen) return;
         if (TutorialEnemy)
         {
             Vector2 position = Rb != null ? Rb.position : (Vector2)transform.position;
@@ -302,13 +312,13 @@ public abstract class EnemyBase : MonoBehaviour
 
         if (IsFrozen)
         {
-            if (Rb != null) Rb.linearVelocity = Vector2.zero;
+            if (Rb != null && (Status.Has(DebuffKind.Frozen) || Time.time >= _launchUntil)) Rb.linearVelocity = Vector2.zero;
             return;
         }
 
+        CurrentSpeed = _originalSpeed * (Status != null ? Status.MovementMultiplier : 1);
         Move();
         FacePlayer();
-        if (Rb != null && Time.time < _zoneSlowUntil) Rb.linearVelocity *= 1f - _zoneSlow;
 
         // 1.4.11: Apply slowing aura passively if player has it
         ApplySlowingAuraIfNearby();
@@ -323,6 +333,19 @@ public abstract class EnemyBase : MonoBehaviour
     {
         float factor = PlayerStats.ProjectileSpeedFactor(transform.position);
         if (Rb != null) Rb.linearVelocity = new Vector2(Rb.linearVelocity.x * factor, Rb.linearVelocity.y);
+    }
+
+    void SetMotionStopped(bool stopped)
+    {
+        if (Rb == null || stopped == _motionStopped) return;
+        if (stopped)
+        {
+            _movingConstraints = Rb.constraints;
+            Rb.linearVelocity = Vector2.zero;
+            Rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+        else Rb.constraints = _movingConstraints;
+        _motionStopped = stopped;
     }
 
     protected abstract void Move();
@@ -343,7 +366,7 @@ public abstract class EnemyBase : MonoBehaviour
         if (!_itemDamage && owner != null && owner.CardsSuppressed) return;
         if (!CanTakeDamage || damage <= 0) return;
         DamageOwner = owner;
-        ReceiveDamage(damage);
+        ReceiveDamage(damage * (IsMarked ? 2 : 1));
     }
     void RecordDamage(float amount)
     {
@@ -420,20 +443,20 @@ public abstract class EnemyBase : MonoBehaviour
         StartCoroutine(KnockbackRoutine());
     }
 
-    public void ApplyPoison(float totalDamage, PlayerStats owner = null)
-    {
-        if (!CanTakeDamage || _isPoisoned) return;
-        _poisonOwner = owner != null ? owner : PlayerStats.Instance;
-        StartCoroutine(PoisonRoutine(totalDamage));
-    }
+    public void ApplyPoison(float duration, PlayerStats owner = null) => Status?.Apply(DebuffKind.Poison, duration, owner);
+    public void ApplySlow(float slowFactor) => Status?.Apply(DebuffKind.Chilled, 3);
+    public void ApplyFreeze(float duration) => Status?.Apply(DebuffKind.Frozen, duration);
+    public void ApplyAbsoluteZero(float duration) => Status?.AbsoluteZero(duration);
+    public void ApplyBleeding(PlayerStats owner) => Status?.Apply(DebuffKind.Bleeding, 1, owner);
 
     Coroutine _toxinRoutine;
     float _toxinUntil;
+    PlayerStats _toxinOwner;
     public void ApplyDeadlyToxin(PlayerStats owner = null)
     {
         if (!CanTakeDamage) return;
-        _toxinOwner = owner != null ? owner : PlayerStats.Instance;
-        _toxinUntil = Time.time + 3;
+        _toxinOwner = owner; _toxinUntil = Time.time + 3;
+        ApplyPoison(3, owner);
         if (_toxinRoutine == null) _toxinRoutine = StartCoroutine(DeadlyToxinRoutine());
     }
     IEnumerator DeadlyToxinRoutine()
@@ -441,98 +464,9 @@ public abstract class EnemyBase : MonoBehaviour
         while (IsAlive && Time.time < _toxinUntil - .001f)
         {
             yield return new WaitForSeconds(1);
-            if (!IsAlive) break;
-            if (Random.value < .1f) Nearest(transform.position, this)?.ApplyDeadlyToxin(_toxinOwner);
-            TakeFractionalDamage(_toxinOwner != null ? _toxinOwner.CalculateDamage(5, false) : 5, _toxinOwner);
+            if (IsAlive && Random.value < .1f) Nearest(transform.position, this)?.ApplyDeadlyToxin(_toxinOwner);
         }
         _toxinRoutine = null;
-    }
-
-    public void ApplySlow(float slowFactor)
-    {
-        if (!CanTakeDamage) return;
-        StartCoroutine(SlowStackRoutine(slowFactor));
-    }
-
-    public void ApplyFreeze(float duration)
-    {
-        if (!CanTakeDamage) return;
-        if (duration <= 0f) return;
-
-        if (_freezeRoutine != null) StopCoroutine(_freezeRoutine);
-        _freezeRoutine = StartCoroutine(FreezeRoutine(duration));
-    }
-
-    public void ApplyAbsoluteZero(float duration)
-    {
-        if (!CanTakeDamage) return;
-        _absoluteZero = true;
-        ApplyFreeze(duration);
-    }
-
-    IEnumerator FreezeRoutine(float duration)
-    {
-        IsFrozen = true;
-        if (Rb != null) Rb.linearVelocity = Vector2.zero;
-        UpdateColor();
-        yield return new WaitForSeconds(duration);
-        IsFrozen = false;
-        if (_absoluteZero) { _permanentSlow = .75f; RecalculateSlowedSpeed(); }
-        _freezeRoutine = null;
-        UpdateColor();
-    }
-
-    IEnumerator PoisonRoutine(float totalDamage)
-    {
-        _isPoisoned = true;
-
-        float duration = 3.0f;
-        float interval = 0.5f;
-        int ticks = Mathf.FloorToInt(duration / interval);
-        float damagePerTick = totalDamage / 3f * interval;
-
-        for (int i = 0; i < ticks; i++)
-        {
-            if (_isDead) break;
-
-            float damage = _poisonOwner != null ? _poisonOwner.CalculateDamage(damagePerTick, false) : damagePerTick;
-            TakeFractionalDamage(damage, _poisonOwner);
-            UpdateColor();
-            yield return new WaitForSeconds(0.1f);
-            UpdateColor();
-            yield return new WaitForSeconds(interval - 0.1f);
-        }
-
-        _isPoisoned = false;
-        UpdateColor();
-    }
-
-    IEnumerator SlowStackRoutine(float slowFactor)
-    {
-        _slowStacks++;
-        RecalculateSlowedSpeed();
-        UpdateColor();
-
-        yield return new WaitForSeconds(3.0f);
-
-        _slowStacks--;
-        RecalculateSlowedSpeed();
-        UpdateColor();
-    }
-
-    private void RecalculateSlowedSpeed()
-    {
-        if (_slowStacks <= 0)
-        {
-            _slowStacks = 0;
-            CurrentSpeed = _originalSpeed * (1f - _permanentSlow);
-        }
-        else
-        {
-            float multiplier = Mathf.Pow(0.8f, _slowStacks);
-            multiplier = Mathf.Max(multiplier, 0.1f);
-            CurrentSpeed = _originalSpeed * Mathf.Min(multiplier, 1f - _permanentSlow);
-        }
     }
 
     protected void UpdateColor()
@@ -540,8 +474,8 @@ public abstract class EnemyBase : MonoBehaviour
         if (SpriteRen == null) return;
 
         if (IsFrozen) SpriteRen.color = FrozenColor;
-        else if (_isPoisoned) SpriteRen.color = Color.green;
-        else if (_slowStacks > 0) SpriteRen.color = Color.cyan;
+        else if (Status != null && Status.Has(DebuffKind.Poison)) SpriteRen.color = Color.green;
+        else if (Status != null && Status.Has(DebuffKind.Chilled)) SpriteRen.color = Color.cyan;
         else SpriteRen.color = Protector != null ? _normalColor * new Color(.75f, .88f, 1f) : _normalColor;
     }
 
@@ -579,6 +513,8 @@ public abstract class EnemyBase : MonoBehaviour
         CurrentHealth = 0;
         ActiveEnemies.Remove(this);
         StopAllCoroutines();
+        SetMotionStopped(false);
+        Status?.Clear();
         CancelInvoke();
         if (Protector != null) Protector.OnProtectedEnemyKilled(this);
         Protector = null;
@@ -596,9 +532,6 @@ public abstract class EnemyBase : MonoBehaviour
         }
         ItemPickup.TryDrop(transform.position, IsElite, DamageOwner);
         DailyQuests.RecordRun(DailyQuestKind.Kills, 1);
-
-        if (DamageOwner != null && DamageOwner.HasAscension(CardAscension.Vampire))
-            DamageOwner.GetComponent<AscensionEffects>()?.DropHealingOrb(transform.position);
 
         if (LevelManager.Instance != null)
             LevelManager.Instance.AddXP(XPValue * (IsElite ? 1.25f : 1f));

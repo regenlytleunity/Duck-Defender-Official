@@ -16,7 +16,10 @@ public class EnemyTipUI : MonoBehaviour
     }
     public static EnemyTipUI Instance { get; private set; }
     public List<TipContent> Tips = new List<TipContent>();
-    public float InputGraceSeconds = 1;
+    [HideInInspector] public float InputGraceSeconds = 1; // Legacy serialized field; no timed dismissal gate.
+    UnityEngine.UI.Button _continueButton;
+    ControllerSelectionFrame _continueFrame;
+    int _shownFrame;
     public bool IsShowing => _currentID != null;
     public GameObject Panel;
     public TextMeshProUGUI TitleText, DescriptionText, ContinueText;
@@ -61,7 +64,7 @@ public class EnemyTipUI : MonoBehaviour
         Illustration.sprite = illustration;
         Illustration.gameObject.SetActive(illustration != null);
         Panel.SetActive(true);
-        _shownAt = Time.unscaledTime;
+        _shownAt = Time.unscaledTime; _shownFrame = Time.frameCount;
         _released = false;
         _previousScale = Time.timeScale;
         Time.timeScale = 0;
@@ -70,22 +73,20 @@ public class EnemyTipUI : MonoBehaviour
     void Update()
     {
         if (!IsShowing) return;
-        if (TutorialDirector.ProtectedRun)
-        {
-            ContinueText.text = TutorialDirector.ContinueHint;
-            if (LocalCoopSession.Instance != null && LocalCoopSession.Instance.DevicesMissing) return;
-            if (Time.unscaledTime - _shownAt >= InputGraceSeconds && !TutorialDirector.ContinueHeld) _released = true;
-            if (_released && TutorialDirector.ContinuePressed) { TutorialDirector.ConsumeContinueInput(); Dismiss(); }
-            return;
-        }
-        bool graceOver = Time.unscaledTime - _shownAt >= InputGraceSeconds;
-        var pad = UnityEngine.InputSystem.Gamepad.all.Count > 0 ? UnityEngine.InputSystem.Gamepad.all[0] : null;
-        bool held = Input.GetMouseButton(0) || Input.touchCount > 0 || ControllerBindings.Held(pad, "Confirm");
-        if (graceOver && !held) _released = true;
-        ContinueText.text = graceOver && _released ? "Click, tap, or press B to continue" : "Take a moment to read...";
-        bool pressed = Input.GetMouseButtonDown(0) || ControllerBindings.Pressed(pad, "Confirm");
-        for (int i = 0; i < Input.touchCount; i++) pressed |= Input.GetTouch(i).phase == TouchPhase.Began;
-        if (graceOver && _released && pressed) Dismiss();
+        if (LocalCoopSession.Instance != null && LocalCoopSession.Instance.DevicesMissing || TutorialDirector.SkipConfirmationOpen) return;
+        if (!TutorialDirector.ContinueHeld && !Input.GetMouseButton(0)) _released = true;
+        ContinueText.text = TutorialDirector.ContinueHint;
+        _continueFrame?.Show((RectTransform)_continueButton.transform);
+        bool pressed = Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
+            ControllerBindings.Pressed(TutorialDirector.ContinuePad, "Confirm");
+        if (_released && Time.frameCount > _shownFrame && pressed) Continue();
+    }
+    void Continue()
+    {
+        if (!_released || Time.frameCount <= _shownFrame || TutorialDirector.SkipConfirmationOpen ||
+            LocalCoopSession.Instance != null && LocalCoopSession.Instance.DevicesMissing) return;
+        TutorialDirector.ConsumeContinueInput();
+        Dismiss();
     }
 
     public void Dismiss()
@@ -97,6 +98,7 @@ public class EnemyTipUI : MonoBehaviour
         _seen.Add(_currentID);
         _currentID = null;
         Panel.SetActive(false);
+        _continueFrame?.Hide();
         _resumeAfter = Time.unscaledTime + .3f;
         Time.timeScale = TutorialDirector.HoldsPause || LevelUpUI.Instance != null && LevelUpUI.Instance.IsOffering ? 0 : _previousScale;
     }
@@ -104,12 +106,31 @@ public class EnemyTipUI : MonoBehaviour
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        _continueFrame?.Hide();
         if (IsShowing && (LevelUpUI.Instance == null || !LevelUpUI.Instance.IsOffering)) Time.timeScale = _previousScale;
     }
 
     void EnsurePanel()
     {
-        if (Panel != null && TitleText != null && DescriptionText != null && ContinueText != null && Illustration != null) return;
+        if (Panel != null && TitleText != null && DescriptionText != null && ContinueText != null && Illustration != null)
+        {
+            if (_continueButton == null)
+            {
+                _continueButton = ContinueText.GetComponentInParent<UnityEngine.UI.Button>();
+                if (_continueButton == null)
+                {
+                    var oldText = ContinueText;
+                    _continueButton = CoopUIElements.Button(oldText.transform.parent, "Continue", new Vector2(.32f, .035f), new Vector2(.78f, .19f), Continue);
+                    ContinueText = _continueButton.GetComponentInChildren<TextMeshProUGUI>();
+                    oldText.gameObject.SetActive(false);
+                }
+                else _continueButton.onClick.AddListener(Continue);
+                _continueButton.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+                _continueFrame = new ControllerSelectionFrame("Enemy tip continue highlight");
+                CoopUIElements.WhiteInfill(ContinueText);
+            }
+            return;
+        }
         var canvasObject = new GameObject("Enemy Information", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         canvasObject.transform.SetParent(transform, false);
         var canvas = canvasObject.GetComponent<Canvas>();
@@ -139,7 +160,10 @@ public class EnemyTipUI : MonoBehaviour
         artRect.anchorMin = artRect.anchorMax = new Vector2(0, .5f); artRect.anchoredPosition = new Vector2(110, 0); artRect.sizeDelta = new Vector2(140, 140);
         TitleText = Text(box.transform, "Title", 34, new Vector2(210, -22), new Vector2(-28, -70));
         DescriptionText = Text(box.transform, "Description", 27, new Vector2(210, -78), new Vector2(-28, -215));
-        ContinueText = Text(box.transform, "Continue", 22, new Vector2(210, -229), new Vector2(-28, -269));
+        _continueButton = CoopUIElements.Button(box.transform, "Continue", new Vector2(.32f, .035f), new Vector2(.78f, .19f), Continue);
+        _continueButton.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+        ContinueText = _continueButton.GetComponentInChildren<TextMeshProUGUI>();
+        _continueFrame = new ControllerSelectionFrame("Enemy tip continue highlight");
         ContinueText.color = Color.white;
         Panel.SetActive(false);
     }
@@ -181,11 +205,11 @@ public class EnemyTipUI : MonoBehaviour
             case "ground": return "Closes in, winds up, then strikes for 1 damage. Move away during its windup to dodge. It rests for one second between attacks.";
             case "flying": return "Hovers nearby and winds up a shot aimed at your position. Keep moving to dodge its 1-damage projectile.";
             case "tank": return "Has four times a ground enemy's health. Its chains redirect half of up to four allies' damage into the tank. Defeat the tank to break its protection.";
-            case "lobber": return "Lobs poison in a high arc. Hits may poison you for five seconds, stacking up to five times. Misses leave a short-lived cloud that disappears on contact.";
-            case "elite_ground": return "Larger reach, 50% more health, and a slower approach. Its strike deals 2 damage and stuns movement and feather attacks for half a second. Turrets, auras, and thorns still work.";
+            case "lobber": return "Lobs projectiles in a high arc. Hits apply Injured for five seconds: 1 damage per second and 25% less damage and fire rate. Misses leave a short-lived cloud.";
+            case "elite_ground": return "Larger reach, 50% more health, and a slower approach. Its strike deals 2 damage and stuns movement and feather attacks for five seconds. Turrets, auras, and thorns still work.";
             case "elite_flying": return "Larger projectiles slow you by 50% for two seconds; slows refresh without stacking. After defeat it drifts downward for three seconds, then explodes for 1 damage before dropping coins.";
             case "elite_tank": return "Redirected ally damage becomes its blue shield. Each defeated linked ally grants 10% movement speed and 0.25 attack damage, up to four times.";
-            case "elite_lobber": return "Has 25% more health. Fires poison, then a second ball that bounces twice, growing 25% larger and faster with each bounce. Elites award double coins and 25% more XP.";
+            case "elite_lobber": return "Has 25% more health. Applies Injured and fires a second ball after the first; second ball bounces twice, growing 25% larger and faster with each bounce. Elites award double coins and 25% more XP.";
             default: return "";
         }
     }

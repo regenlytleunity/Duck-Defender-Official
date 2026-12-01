@@ -31,7 +31,7 @@ using System.Collections.Generic;
 ///   DamageRadius manually if you want a tighter or looser hitbox than the visual
 /// - Drag into PlayerController.FireTrailPatchPrefab
 /// </summary>
-public class FireTrailPatch : MonoBehaviour
+public class FireTrailPatch : MonoBehaviour, ICombatStatusZone
 {
     [System.NonSerialized] public PlayerStats OwnerStats;
 
@@ -166,15 +166,9 @@ public class FireTrailPatch : MonoBehaviour
     void Update()
     {
         float age = Time.time - _timeSpawned;
-        float elapsed = Mathf.Clamp(age, 0, _duration);
-        _damageAccumulator += elapsed - _elapsedDamageTime;
-        _elapsedDamageTime = elapsed;
-        if (_damageAccumulator >= Mathf.Max(.05f, DamageTickInterval) || age >= _duration)
-        {
-            TickDamage(_damageAccumulator);
-            _damageAccumulator = 0;
-        }
         if (age >= _duration) { Destroy(gameObject); return; }
+        _damageAccumulator += Time.deltaTime;
+        if (_damageAccumulator >= .1f) { TickDamage(_damageAccumulator); _damageAccumulator = 0; }
 
         // Fade out in the last 30% of life
         if (Renderer != null && age > _duration * 0.7f)
@@ -199,9 +193,8 @@ public class FireTrailPatch : MonoBehaviour
         foreach (var enemy in _damageTargets)
         {
             if (enemy == null || !enemy.IsAlive || Vector2.Distance(transform.position, enemy.transform.position) > _resolvedDamageRadius) continue;
-            float damage = OwnerStats != null ? OwnerStats.CalculateDamage(_damagePerSecond, false) * seconds : _damagePerSecond * seconds;
-            enemy.TakeFractionalDamage(damage, OwnerStats);
-            if (SlowPercent > 0) enemy.ApplyZoneSlow(SlowPercent, DamageTickInterval + .1f);
+            enemy.Status?.Expose(DebuffKind.OnFire, this, OwnerStats);
+            if (SlowPercent > 0) enemy.Status?.Expose(DebuffKind.Slowed, this, OwnerStats);
         }
     }
 
@@ -210,6 +203,9 @@ public class FireTrailPatch : MonoBehaviour
     /// can see during playtest whether the damage circle matches the visual flames. The 
     /// orange wireframe lets you tune OverrideDamageRadius confidently.
     /// </summary>
+    public bool ContainsStatusTarget(CombatStatus target) => isActiveAndEnabled && Time.time < _timeSpawned + _duration &&
+        (OwnerStats == null || !OwnerStats.CardsSuppressed) && Vector2.Distance(transform.position, target.transform.position) <= _resolvedDamageRadius;
+
     void OnDrawGizmos()
     {
         // Use _resolvedDamageRadius if it's been set (in play mode), otherwise fall back 

@@ -26,6 +26,19 @@ public class CoopRunUI : MonoBehaviour
     float _commitAt;
     bool Classic => LocalCoopSession.HealthStyle == LocalCoopSession.HealthBarStyle.Classic;
 
+    readonly Vector3[] _statusCorners = new Vector3[4];
+    public float StatusIconBaseline(LocalPlayer player)
+    {
+        if (player == null) return 0;
+        int index = player.Index;
+        var camera = Camera.main;
+        if (Classic || camera == null || index >= _names.Count || _canvas == null) return player.transform.position.y + 2.1f;
+        // Account for the canvas scale and camera zoom: the name sits above the health bar.
+        _names[index].rectTransform.GetWorldCorners(_statusCorners);
+        Vector2 top = RectTransformUtility.WorldToScreenPoint(null, _statusCorners[1]);
+        return camera.ScreenToWorldPoint(new Vector3(top.x, top.y + 6, -camera.transform.position.z)).y + .19f;
+    }
+
     void Awake() { Instance = this; }
     void Start()
     {

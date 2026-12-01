@@ -43,6 +43,7 @@ public class Projectile : MonoBehaviour
 
         public bool IsPoisonFeather;
         public float PoisonDPS;
+        public float PoisonDuration;
 
         public bool IsMetalFeather;
         public float BonusKnockback;
@@ -337,11 +338,14 @@ public class Projectile : MonoBehaviour
 
         int damageToDeal = baseDamage;
 
-        bool isCrit = !Stats.NonFeather && (enemy.IsMarked || Random.value < Stats.CritChance);
+        bool isCrit = !enemy.IsMarked && !Stats.NonFeather && Random.value < Stats.CritChance;
         if (isCrit) damageToDeal *= 2;
 
-        if (Stats.MarkTarget) enemy.IsMarked = true;
+        // Existing Marked is doubled by EnemyBase for every direct attacker, exactly once.
+        bool marked = enemy.IsMarked;
         enemy.TakeDamage(damageToDeal, OwnerStats);
+        if (marked) { damageToDeal *= 2; isCrit = true; }
+        if (Stats.MarkTarget) enemy.IsMarked = true;
 
         float knockbackForce = Stats.Knockback;
         if (Stats.IsMetalFeather) knockbackForce += Stats.BonusKnockback;
@@ -353,16 +357,16 @@ public class Projectile : MonoBehaviour
             else enemy.ApplyFreeze(Stats.FreezeDuration);
         }
 
-        if (Stats.IsPoisonFeather && Stats.PoisonDPS > 0)
+        if (Stats.IsPoisonFeather)
         {
-            float totalPoisonDamage = Stats.PoisonDPS * 3f;
             if (Stats.Variant == CardAscension.DeadlyToxin) enemy.ApplyDeadlyToxin(OwnerStats);
-            else enemy.ApplyPoison(totalPoisonDamage, OwnerStats);
+            else enemy.ApplyPoison(Stats.PoisonDuration > 0 ? Stats.PoisonDuration : 2, OwnerStats);
         }
 
-        if (!Stats.IsPoisonFeather && Stats.PoisonDamage > 0) enemy.ApplyPoison(Stats.PoisonDamage, OwnerStats);
+        if (!Stats.IsPoisonFeather && Stats.PoisonDamage > 0) enemy.ApplyPoison(3, OwnerStats);
         if (!Stats.IsFrostyFeather && Stats.IceSlowFactor > 0) enemy.ApplySlow(Stats.IceSlowFactor);
 
+        if (Stats.IsHealingFeather && Stats.Variant == CardAscension.Vampire) enemy.ApplyBleeding(OwnerStats);
         if (Stats.IsHealingFeather && Stats.HealAmount > 0)
         {
             PlayerHealth ph = OwnerStats != null ? OwnerStats.GetComponent<PlayerHealth>() : null;
@@ -481,9 +485,11 @@ public class Projectile : MonoBehaviour
 
             // Keep the unrounded falloff for the next hop. EnemyBase's damage API uses whole HP.
             int hitDamage = Mathf.Max(1, Mathf.RoundToInt(damage));
-            bool critical = target.IsMarked || Random.value < Stats.CritChance;
+            bool marked = target.IsMarked;
+            bool critical = !marked && Random.value < Stats.CritChance;
             if (critical) hitDamage *= 2;
             target.TakeDamage(hitDamage, OwnerStats);
+            if (marked) hitDamage *= 2; // EnemyBase already applied the guaranteed critical hit.
             if (GameUI.Instance != null) GameUI.Instance.ShowDamagePopup(hitPosition, hitDamage, false);
 
             if (hitIndex == _electricChainCount) break;

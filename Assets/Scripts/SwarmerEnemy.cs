@@ -42,7 +42,7 @@ public class SwarmerEnemy : EnemyBase
         if (EnemyAnimator == null) EnemyAnimator = GetComponent<Animator>();
         if (EnemyAnimator != null) foreach (var parameter in EnemyAnimator.parameters)
             _hasAttackSpeed |= parameter.name == "AttackSpeed";
-        _nextAttackTime = Time.time;
+        _nextAttackTime = CombatTime;
     }
 
     protected override void Move()
@@ -53,25 +53,25 @@ public class SwarmerEnemy : EnemyBase
         if (_isAttacking)
         {
             Rb.linearVelocity = new Vector2(0, Rb.linearVelocity.y);
-            _attackElapsed += Time.fixedDeltaTime;
+            _attackElapsed += AttackDeltaTime;
             if (!_hasStruck && _attackElapsed >= WindupSeconds)
             {
                 // One attempt at impact: moving out of reach during windup dodges the attack.
                 _hasStruck = true;
                 if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX("Ground_Enemy_Slash");
                 bool sameSide = Mathf.Sign(PlayerTarget.position.x - transform.position.x) == _attackDirection;
-                if (sameSide && PlayerInMeleeRange(Reach, AttackBoxSize.y) && TargetHealth.TryTakeDamage(StrikeDamage))
+                if (sameSide && PlayerInMeleeRange(Reach, AttackBoxSize.y) && TargetHealth.TryTakeDamage(StrikeDamage * AttackDamageMultiplier, false, this))
                     if (StunOnHit) TargetHealth.ApplyStun(.5f);
             }
             if (_attackElapsed < duration) return;
             _isAttacking = false;
             SetAnimation(false);
-            _nextAttackTime = Time.time + Mathf.Max(0, AttackCooldown);
+            _nextAttackTime = CombatTime + Mathf.Max(0, AttackCooldown);
         }
         if (PlayerInMeleeRange(Reach * .85f, AttackBoxSize.y))
         {
             Rb.linearVelocity = new Vector2(0, Rb.linearVelocity.y);
-            if (Time.time >= _nextAttackTime)
+            if (CombatTime >= _nextAttackTime)
             {
                 _isAttacking = true;
                 _hasStruck = false;

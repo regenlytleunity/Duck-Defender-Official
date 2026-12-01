@@ -708,7 +708,7 @@ public class WeaponPlayer : MonoBehaviour
                 color = turret.MetalColor;
                 if (ascended) { stats.Variant = CardAscension.Tungsten; stats.RicochetCount = 3; } break;
             case PlayerStats.FeatherType.Poison:
-                stats.IsPoisonFeather = true; stats.PoisonDPS = owned != null ? owned.PoisonDPS : turret.DefaultPoisonDPS; color = turret.PoisonColor;
+                stats.IsPoisonFeather = true; stats.PoisonDuration = owned != null ? owned.PoisonDuration : 2; stats.PoisonDPS = 5; color = turret.PoisonColor;
                 if (ascended) stats.Variant = CardAscension.DeadlyToxin; break;
             case PlayerStats.FeatherType.Explosive:
                 stats.IsExplosiveFeather = true; stats.ExplosionRadius = ascended ? 6 : owned != null ? owned.ExplosionRadius : turret.DefaultExplosionRadius; color = turret.ExplosiveColor;
@@ -816,6 +816,7 @@ public class WeaponPlayer : MonoBehaviour
         {
             case PlayerStats.FeatherType.Healing:
                 stats.IsHealingFeather = true;
+                if (OwnerStats.HasAscension(CardAscension.Vampire)) stats.Variant = CardAscension.Vampire;
                 stats.HealAmount = feather.HealAmount;
                 stats.DamageRatio = .5f;
                 // 1.4.11 PATCH: healing feathers no longer inherit pierce/ricochet/homing 
@@ -833,7 +834,7 @@ public class WeaponPlayer : MonoBehaviour
                 break;
             case PlayerStats.FeatherType.Poison:
                 stats.IsPoisonFeather = true;
-                stats.PoisonDPS = feather.PoisonDPS;
+                stats.PoisonDuration = feather.PoisonDuration; stats.PoisonDPS = 5;
                 if (OwnerStats.HasAscension(CardAscension.DeadlyToxin)) stats.Variant = CardAscension.DeadlyToxin;
                 featherColor = PoisonFeatherColor;
                 break;

@@ -19,6 +19,10 @@ public class PlayerItems : MonoBehaviour
     public float FlatDamage => CasinoActive && CasinoEffect == 0 ? 5 : 0;
     public float SpeedBonus => Time.time < MovementUntil ? .25f : 0;
     public float MovementUntil, ExperienceUntil;
+    float _adrenalineStarted, _adrenalineUntil;
+    int _adrenalineLevel;
+    public float AdrenalineBonus => _player != null && _player.Alive && Time.time < _adrenalineUntil ?
+        (_adrenalineLevel >= 10 || _adrenalineLevel >= 7 && Time.time < _adrenalineStarted + 5 ? 1.5f : _adrenalineLevel >= 3 ? .75f : .5f) : 0;
     public readonly int[] Charges = new int[ItemCatalog.SlotCount];
     public readonly float[] ReadyAt = new float[ItemCatalog.SlotCount];
     readonly int[] _levels = new int[ItemCatalog.SlotCount];
@@ -108,7 +112,7 @@ public class PlayerItems : MonoBehaviour
     void Update()
     {
         if (!_initialized) return;
-        if (!_player.Alive) { _lastPosition = transform.position; CancelUse(); ClearSawblades(); EndDivine(); return; }
+        if (!_player.Alive) { _adrenalineUntil = 0; _lastPosition = transform.position; CancelUse(); ClearSawblades(); EndDivine(); return; }
         if (DivineActive && CompletedWaves >= DivineExpiresWave) EndDivine();
         if (Time.timeScale == 0) { _lastPosition = transform.position; CancelUse(); return; }
         for (int i = 0; i < Slots.Length; i++)
@@ -161,7 +165,7 @@ public class PlayerItems : MonoBehaviour
         _aimingSlot = -1; _touchHeld = false;
         if (_trajectory != null) _trajectory.enabled = false;
     }
-    void OnDisable() { CancelUse(); ClearSawblades(); EndDivine(); }
+    void OnDisable() { _adrenalineUntil = 0; CancelUse(); ClearSawblades(); EndDivine(); }
     void UpdateTrajectory()
     {
         if (_trajectory == null)
@@ -199,6 +203,14 @@ public class PlayerItems : MonoBehaviour
         CancelUse();
         switch ((ItemKind)id)
         {
+            case ItemKind.Sawblade:
+                StartCoroutine(FireSawblades(level));
+                break;
+            case ItemKind.Adrenaline:
+                _adrenalineLevel = level; _adrenalineStarted = Time.time;
+                _adrenalineUntil = Time.time + (level >= 9 ? 12 : level >= 6 ? 10 : level >= 2 ? 7 : 5);
+                if (level >= 5) _player.Health.Heal(level >= 10 ? 2 : 1);
+                break;
             case ItemKind.Bomb:
                 ItemArea.LobBomb(_player.Stats, _player.Weapon.AimDirection, level);
                 break;
@@ -220,6 +232,17 @@ public class PlayerItems : MonoBehaviour
                 break;
         }
         return true;
+    }
+    IEnumerator FireSawblades(int level)
+    {
+        int direction = _player.Movement.FacingRight ? 1 : -1;
+        for (int wave = 0; wave < (level >= 7 ? 2 : 1); wave++)
+        {
+            if (wave > 0) yield return new WaitForSeconds(1);
+            if (_player == null || !_player.Alive || !isActiveAndEnabled) yield break;
+            ItemSawblade.Fire(_player.Stats, direction, level);
+            if (level >= 3) ItemSawblade.Fire(_player.Stats, -direction, level);
+        }
     }
     IEnumerator Spin()
     {

@@ -5,7 +5,6 @@ using System.Collections;
 /// 1.4.11 ADDS:
 /// - Blink: periodic short instant jumps forward while moving (invulnerable, stops at walls)
 /// - Low Gravity: scales base gravity by PlayerStats.PlayerGravityMultiplier
-/// - Hypersonic: deals Max Speed Damage on enemy collision when at >=90% max run speed
 /// - Fire Trail: spawns damaging trail particles behind the player
 /// - Jump-off-enemies: landing on top of enemy resets jump count (side collisions don't)
 /// </summary>
@@ -113,6 +112,7 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 _moveInput;
     private bool _isFacingRight = false;
+    public bool FacingRight => _isFacingRight;
     private bool _isGrounded;
     private bool _isDashing;
     private float _defaultGravity;
@@ -269,6 +269,7 @@ public class PlayerController : MonoBehaviour
         if (_health != null && _health.IsStunned)
         {
             if (_isDashing) EndDash();
+            _rb.gravityScale = 0;
             _rb.linearVelocity = Vector2.zero;
             return;
         }
@@ -689,37 +690,6 @@ public class PlayerController : MonoBehaviour
         }
 
         return false;
-    }
-
-    /// <summary>
-    /// 1.4.11: Detect "Hypersonic" hits - when player runs into an enemy at >= 90% max speed,
-    /// deal MaxSpeedDamage to that enemy.
-    /// </summary>
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (OwnerStats == null) return;
-        if (OwnerStats.HypersonicDamageFraction <= 0) return;
-
-        if (collision.collider.GetComponentInParent<EnemyBase>() == null) return;
-
-        float currentSpeed = Mathf.Max(_prePhysicsSpeed, Mathf.Abs(_rb.linearVelocity.x));
-        if (currentSpeed < EffectiveMaxSpeed * 0.99f) return;
-
-        EnemyBase enemy = collision.collider.GetComponentInParent<EnemyBase>();
-        if (enemy != null)
-        {
-            int dmg = Mathf.Max(1, Mathf.RoundToInt(_weapon.FeatherDamage(OwnerStats.HypersonicDamageFraction)));
-            enemy.TakeDamage(dmg, OwnerStats);
-
-            // Knock the enemy away from the player
-            Vector2 awayDir = (enemy.transform.position - transform.position).normalized;
-            enemy.ApplyKnockback(awayDir * 5f);
-
-            if (GameUI.Instance != null)
-            {
-                GameUI.Instance.ShowDamagePopup(enemy.transform.position, dmg, true);
-            }
-        }
     }
 
     private void Flip()

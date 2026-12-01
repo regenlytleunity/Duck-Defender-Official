@@ -19,6 +19,7 @@ public class ItemPickup : MonoBehaviour
         var pickup = go.AddComponent<ItemPickup>(); pickup.ItemID = id; pickup._collectAfter = Time.time + .4f;
         var sprite = go.AddComponent<SpriteRenderer>();
         var icon = GameUI.Instance != null ? GameUI.Instance.KeyIcon : null;
+        if (icon == null) icon = CombatStatus.Icon(11);
         sprite.sprite = icon != null ? icon : ItemArea.Circle;
         sprite.color = icon != null ? Color.white : new Color(1, .8f, .15f);
         sprite.sortingOrder = 25;
